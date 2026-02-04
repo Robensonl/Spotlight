@@ -39,5 +39,12 @@ RESUMEN_FINAL.txt
 ACTUALIZACION_CAMBIOS.md
 GUIA_RAPIDA.md
 PORFOLIO_ACTUALIZADO.md
+PERSONALIZACION_TAREAS.md
+CHANGELOG.md
 .env
+.env.example
 .env.local
+
+# PowerShell scripts with local paths
+*.ps1
+update_*.ps1
