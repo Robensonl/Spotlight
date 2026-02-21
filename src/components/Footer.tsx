@@ -1,7 +1,17 @@
+'use client'
+
 import Link from 'next/link'
 
 import { ContainerInner, ContainerOuter } from '@/components/Container'
 import { CVDownloader } from '@/components/CVDownloader'
+import { useLanguage } from '@/context/LanguageContext'
+import { translations } from '@/lib/translations'
+
+const footerTranslations = {
+  es: { rights: 'Todos los derechos reservados.' },
+  en: { rights: 'All rights reserved.' },
+  fr: { rights: 'Tous droits réservés.' },
+}
 
 function NavLink({
   href,
@@ -21,6 +31,10 @@ function NavLink({
 }
 
 export function Footer() {
+  const { language } = useLanguage()
+  const t = translations[language]
+  const ft = footerTranslations[language]
+
   return (
     <footer className="mt-32 flex-none">
       <ContainerOuter>
@@ -28,15 +42,15 @@ export function Footer() {
           <ContainerInner>
             <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
               <div className="flex flex-wrap justify-center gap-x-6 gap-y-1 text-sm font-medium text-zinc-800 dark:text-zinc-200">
-                <NavLink href="/about">About</NavLink>
-                <NavLink href="/projects">Projects</NavLink>
-                <NavLink href="/speaking">Speaking</NavLink>
-                <NavLink href="/uses">Uses</NavLink>
+                <NavLink href="/about">{t.nav.about}</NavLink>
+                <NavLink href="/education">{t.nav.education}</NavLink>
+                <NavLink href="/articles">{t.nav.articles}</NavLink>
+                <NavLink href="/projects">{t.nav.projects}</NavLink>
+                <NavLink href="/uses">{t.nav.uses}</NavLink>
               </div>
               <CVDownloader />
               <p className="text-sm text-zinc-400 dark:text-zinc-500">
-                &copy; {new Date().getFullYear()} Robenson Louissaint. All rights
-                reserved.
+                &copy; {new Date().getFullYear()} Robenson Louissaint. {ft.rights}
               </p>
             </div>
           </ContainerInner>

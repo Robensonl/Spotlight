@@ -5,6 +5,8 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useTheme } from 'next-themes'
+import { useLanguage } from '@/context/LanguageContext'
+import { translations } from '@/lib/translations'
 import {
   Popover,
   PopoverButton,
@@ -15,6 +17,7 @@ import clsx from 'clsx'
 
 import { Container } from '@/components/Container'
 import { LanguageSelector } from '@/components/LanguageSelector'
+import avatarImage from '@/images/avatar.jpg'
 
 function CloseIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
   return (
@@ -96,6 +99,9 @@ function MobileNavItem({
 function MobileNavigation(
   props: React.ComponentPropsWithoutRef<typeof Popover>,
 ) {
+  const { language } = useLanguage()
+  const t = translations[language]
+
   return (
     <Popover {...props}>
       <PopoverButton className="group flex items-center rounded-full bg-white/90 px-4 py-2 text-sm font-medium text-zinc-800 shadow-lg ring-1 shadow-zinc-800/5 ring-zinc-900/5 backdrop-blur-sm dark:bg-zinc-800/90 dark:text-zinc-200 dark:ring-white/10 dark:hover:ring-white/20">
@@ -121,11 +127,11 @@ function MobileNavigation(
         </div>
         <nav className="mt-6">
           <ul className="-my-2 divide-y divide-zinc-100 text-base text-zinc-800 dark:divide-zinc-100/5 dark:text-zinc-300">
-            <MobileNavItem href="/about">Acerca de</MobileNavItem>
-            <MobileNavItem href="/education">Educación</MobileNavItem>
-            <MobileNavItem href="/articles">Artículos</MobileNavItem>
-            <MobileNavItem href="/projects">Proyectos</MobileNavItem>
-            <MobileNavItem href="/uses">Herramientas</MobileNavItem>
+            <MobileNavItem href="/about">{t.nav.about}</MobileNavItem>
+            <MobileNavItem href="/education">{t.nav.education}</MobileNavItem>
+            <MobileNavItem href="/articles">{t.nav.articles}</MobileNavItem>
+            <MobileNavItem href="/projects">{t.nav.projects}</MobileNavItem>
+            <MobileNavItem href="/uses">{t.nav.uses}</MobileNavItem>
           </ul>
         </nav>
       </PopoverPanel>
@@ -163,14 +169,17 @@ function NavItem({
 }
 
 function DesktopNavigation(props: React.ComponentPropsWithoutRef<'nav'>) {
+  const { language } = useLanguage()
+  const t = translations[language]
+
   return (
     <nav {...props}>
       <ul className="flex rounded-full bg-white/90 px-3 text-sm font-medium text-zinc-800 shadow-lg ring-1 shadow-zinc-800/5 ring-zinc-900/5 backdrop-blur-sm dark:bg-zinc-800/90 dark:text-zinc-200 dark:ring-white/10">
-        <NavItem href="/about">Acerca de</NavItem>
-        <NavItem href="/education">Educación</NavItem>
-        <NavItem href="/articles">Artículos</NavItem>
-        <NavItem href="/projects">Proyectos</NavItem>
-        <NavItem href="/uses">Herramientas</NavItem>
+        <NavItem href="/about">{t.nav.about}</NavItem>
+        <NavItem href="/education">{t.nav.education}</NavItem>
+        <NavItem href="/articles">{t.nav.articles}</NavItem>
+        <NavItem href="/projects">{t.nav.projects}</NavItem>
+        <NavItem href="/uses">{t.nav.uses}</NavItem>
       </ul>
     </nav>
   )
@@ -233,14 +242,14 @@ function Avatar({
       className={clsx(className, 'pointer-events-auto')}
       {...props}
     >
-      <div
+      <Image
+        src={avatarImage}
+        alt="Avatar"
         className={clsx(
-          'rounded-full bg-gradient-to-br from-teal-500 to-cyan-600 flex items-center justify-center font-bold text-white shadow-md',
-          large ? 'h-16 w-16 text-lg' : 'h-9 w-9 text-xs',
+          'rounded-full object-cover shadow-md ring-1 ring-zinc-900/10 dark:ring-white/10',
+          large ? 'h-16 w-16' : 'h-9 w-9',
         )}
-      >
-        RL
-      </div>
+      />
     </Link>
   )
 }

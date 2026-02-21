@@ -12,8 +12,8 @@ export async function GET(req: Request) {
   }
 
   let author = {
-    name: 'Spencer Sharp',
-    email: 'spencer@planetaria.tech',
+    name: 'Robenson Louissaint',
+    email: 'robenson.louissaint.dev@gmail.com',
   }
 
   let feed = new Feed({

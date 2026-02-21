@@ -11,7 +11,7 @@ import {
   LinkedInIcon,
   XIcon,
 } from '@/components/SocialIcons'
-import portraitImage from '@/images/portrait.jpg'
+import portraitImage from '@/images/avatar.jpg'
 import { translations } from '@/lib/translations'
 import { useLanguage } from '@/context/LanguageContext'
 
@@ -79,10 +79,10 @@ export default function AboutContent() {
         </div>
         <div className="lg:pl-20">
           <ul role="list">
-            <SocialLink href="https://github.com" icon={GitHubIcon}>
+            <SocialLink href="https://github.com/Robensonl" icon={GitHubIcon}>
               {t.about.github}
             </SocialLink>
-            <SocialLink href="https://linkedin.com" icon={LinkedInIcon} className="mt-4">
+            <SocialLink href="https://www.linkedin.com/in/robenson-louissaint/" icon={LinkedInIcon} className="mt-4">
               {t.about.linkedin}
             </SocialLink>
             <SocialLink href="https://x.com" icon={XIcon} className="mt-4">

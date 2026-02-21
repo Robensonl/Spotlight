@@ -44,7 +44,7 @@ Edita los archivos en la carpeta `/src` para personalizar el portafolio. El siti
   - Módulos: HTML/CSS Avanzado, JavaScript, React, Back-End, Ciberseguridad
 
 - **TripleTen Software Engineer**
-  - Programa de 4 meses
+  - Programa de 10 meses
   - Full Stack Development (HTML, CSS, JavaScript, React, Node.js, MongoDB)
 
 ## Licencia

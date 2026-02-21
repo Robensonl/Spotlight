@@ -1,4 +1,4 @@
-// Configuración de traducción multiidioma
+
 // Spanish, English, French
 
 export const translations = {

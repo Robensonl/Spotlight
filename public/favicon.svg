@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- Background gradient -->
+  <defs>
+    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0d9488;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#14b8a6;stop-opacity:1" />
+    </linearGradient>
+    <!-- Circuit board pattern -->
+    <pattern id="circuit" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse" opacity="0.1">
+      <path d="M10 10 L30 10 M30 10 L30 30 M30 30 L10 30" stroke="#ffffff" stroke-width="1" fill="none"/>
+      <circle cx="10" cy="10" r="2" fill="#ffffff"/>
+      <circle cx="30" cy="30" r="2" fill="#ffffff"/>
+    </pattern>
+  </defs>
+  
+  <!-- Main circle -->
+  <circle cx="100" cy="100" r="95" fill="url(#grad1)"/>
+  
+  <!-- Circuit pattern overlay -->
+  <rect x="5" y="5" width="190" height="190" fill="url(#circuit)" rx="95"/>
+  
+  <!-- Inner circle for text -->
+  <circle cx="100" cy="100" r="85" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.3"/>
+  
+  <!-- RL Initials -->
+  <text x="100" y="125" font-family="Arial, sans-serif" font-size="70" font-weight="bold" fill="#ffffff" text-anchor="middle" letter-spacing="-5">RL</text>
+  
+  <!-- Tech accent lines -->
+  <line x1="30" y1="100" x2="60" y2="100" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+  <line x1="140" y1="100" x2="170" y2="100" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+</svg>
