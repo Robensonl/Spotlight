@@ -164,8 +164,8 @@ function Resume() {
       company: 'TripleTen',
       title: 'Software Engineer Program (Completado)',
       logo: logoTripleTen,
-      start: { label: '2024', dateTime: '2024-01-01' },
-      end: { label: 'Diciembre 2024', dateTime: '2024-12-31' },
+      start: { label: 'March 2025', dateTime: '2025-03-01' },
+      end: { label: 'February 2026', dateTime: '2026-02-28' },
     },
     {
       company: 'Instituto Profesional Providencia (IPP)',
@@ -197,6 +197,13 @@ function Resume() {
 
 function Photos() {
   let rotations = ['rotate-2', '-rotate-2', 'rotate-2', 'rotate-2', '-rotate-2']
+  let alts = [
+    'Programming code on screen',
+    'Cybersecurity and digital protection',
+    'Developer workspace and coding setup',
+    'Server room and network infrastructure',
+    'Terminal and command line interface',
+  ]
 
   return (
     <div className="mt-16 sm:mt-20">
@@ -211,7 +218,7 @@ function Photos() {
           >
             <Image
               src={image}
-              alt=""
+              alt={alts[imageIndex]}
               sizes="(min-width: 640px) 18rem, 11rem"
               className="absolute inset-0 h-full w-full object-cover"
             />

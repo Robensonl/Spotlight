@@ -10,41 +10,55 @@ export function IPPProgramSection() {
     {
       year: 'Año 1: Fundamentos',
       courses: [
-        'Introducción a la Programación (C, Java)',
-        'Matemáticas Discretas y Álgebra Lineal',
-        'Fundamentos de Sistemas Operativos',
-        'Lógica Digital y Arquitectura de Computadores',
-        'Inglés Técnico'
+        'Herramientas Computacionales',
+        'Programación Básica (Python)',
+        'Pensamiento Algorítmico',
+        'Comunicación Efectiva',
+        'Decisiones y Resoluciones Eficientes',
+        'Álgebra',
+        'Arquitectura de Computadores',
+        'Inglés I'
       ]
     },
     {
-      year: 'Año 2: Desarrollo Web y Bases de Datos',
+      year: 'Año 2: Desarrollo y Bases de Datos',
       courses: [
-        'Programación Web (HTML, CSS, JavaScript)',
-        'Bases de Datos Relacionales (SQL)',
-        'Aplicaciones Empresariales',
-        'Redes de Computadores I',
-        'Introducción a la Ciberseguridad'
+        'Aseguramiento de Calidad',
+        'Metodologías de Diseño de Software',
+        'Programación de Aplicaciones Web',
+        'Estadística Descriptiva',
+        'Programación Orientada a Objetos (Java)',
+        'Programación Móvil',
+        'Base de Datos (PostgreSQL)',
+        'Redes y Comunicaciones',
+        'Administración de Sistemas Operativos',
+        'Inglés II / III'
       ]
     },
     {
-      year: 'Año 3: Ciberseguridad Especializado',
+      year: 'Año 3: Ciberseguridad y Redes',
       courses: [
-        'Criptografía y Protocolos de Seguridad',
-        'Análisis de Vulnerabilidades',
-        'Seguridad en Aplicaciones Web',
-        'Redes de Computadores II',
-        'Auditoría y Cumplimiento Normativo'
+        'Formulación y Evaluación de Proyectos',
+        'Programación de Interfaces para ERP',
+        'Estadística Inferencial',
+        'Internet de las Cosas (IoT)',
+        'Seguridad de Redes y Periféricos',
+        'Gestión de Centros de Cómputo',
+        'Seguridad Preventiva',
+        'Seguridad de Datos',
+        'Diseño Gráfico Computacional',
+        'Inglés IV',
+        'Práctica Laboral'
       ]
     },
     {
       year: 'Año 4: Especialización Avanzada',
       courses: [
-        'Hacking Ético y Penetration Testing',
-        'Respuesta a Incidentes',
-        'Seguridad en Cloud Computing',
-        'Proyecto de Tesis en Ciberseguridad',
-        'Práctica Profesional Supervisada'
+        'Derecho Informático ✓',
+        'Auditoría Computacional ✓',
+        'Taller de Hacking Ético ✓',
+        'Continuidad Operacional ✓',
+        '⏳ Práctica Profesional'
       ],
       current: true
     }
@@ -52,41 +66,55 @@ export function IPPProgramSection() {
     {
       year: 'Year 1: Fundamentals',
       courses: [
-        'Introduction to Programming (C, Java)',
-        'Discrete Mathematics and Linear Algebra',
-        'Operating Systems Fundamentals',
-        'Digital Logic and Computer Architecture',
-        'Technical English'
+        'Computational Tools',
+        'Basic Programming (Python)',
+        'Algorithmic Thinking',
+        'Effective Communication',
+        'Decision Making & Efficient Problem Solving',
+        'Algebra',
+        'Computer Architecture',
+        'English I'
       ]
     },
     {
-      year: 'Year 2: Web Development and Databases',
+      year: 'Year 2: Development & Databases',
       courses: [
-        'Web Programming (HTML, CSS, JavaScript)',
-        'Relational Databases (SQL)',
-        'Enterprise Applications',
-        'Computer Networks I',
-        'Introduction to Cybersecurity'
+        'Quality Assurance',
+        'Software Design Methodologies',
+        'Web Application Development',
+        'Descriptive Statistics',
+        'Object-Oriented Programming (Java)',
+        'Mobile Programming',
+        'Databases (PostgreSQL)',
+        'Networks & Communications',
+        'Operating Systems Administration',
+        'English II / III'
       ]
     },
     {
-      year: 'Year 3: Specialized Cybersecurity',
+      year: 'Year 3: Cybersecurity & Networks',
       courses: [
-        'Cryptography and Security Protocols',
-        'Vulnerability Analysis',
-        'Web Application Security',
-        'Computer Networks II',
-        'Audit and Compliance'
+        'Project Formulation & Evaluation',
+        'ERP Interface Programming',
+        'Inferential Statistics',
+        'Internet of Things (IoT)',
+        'Network & Peripheral Security',
+        'Data Center Management',
+        'Preventive Security',
+        'Data Security',
+        'Computational Graphic Design',
+        'English IV',
+        'Work Practicum'
       ]
     },
     {
       year: 'Year 4: Advanced Specialization',
       courses: [
-        'Ethical Hacking and Penetration Testing',
-        'Incident Response',
-        'Cloud Security',
-        'Cybersecurity Thesis Project',
-        'Supervised Professional Practice'
+        'IT Law ✓',
+        'Computational Auditing ✓',
+        'Ethical Hacking Workshop ✓',
+        'Operational Continuity ✓',
+        '⏳ Professional Practice'
       ],
       current: true
     }
@@ -94,41 +122,55 @@ export function IPPProgramSection() {
     {
       year: 'Année 1: Fondamentaux',
       courses: [
-        'Introduction à la Programmation (C, Java)',
-        'Mathématiques Discrètes et Algèbre Linéaire',
-        'Fondamentaux des Systèmes d\'Exploitation',
-        'Logique Numérique et Architecture Informatique',
-        'Anglais Technique'
+        'Outils Informatiques',
+        'Programmation de Base (Python)',
+        'Pensée Algorithmique',
+        'Communication Efficace',
+        'Prise de Décision et Résolution Efficace',
+        'Algèbre',
+        'Architecture des Ordinateurs',
+        'Anglais I'
       ]
     },
     {
-      year: 'Année 2: Développement Web et Bases de Données',
+      year: 'Année 2: Développement et Bases de Données',
       courses: [
-        'Programmation Web (HTML, CSS, JavaScript)',
-        'Bases de Données Relationnelles (SQL)',
-        'Applications Entreprises',
-        'Réseaux Informatiques I',
-        'Introduction à la Cybersécurité'
+        'Assurance Qualité',
+        'Méthodologies de Conception Logicielle',
+        'Développement d\'Applications Web',
+        'Statistiques Descriptives',
+        'Programmation Orientée Objet (Java)',
+        'Programmation Mobile',
+        'Bases de Données (PostgreSQL)',
+        'Réseaux et Communications',
+        'Administration des Systèmes d\'Exploitation',
+        'Anglais II / III'
       ]
     },
     {
-      year: 'Année 3: Cybersécurité Spécialisée',
+      year: 'Année 3: Cybersécurité et Réseaux',
       courses: [
-        'Cryptographie et Protocoles de Sécurité',
-        'Analyse des Vulnérabilités',
-        'Sécurité des Applications Web',
-        'Réseaux Informatiques II',
-        'Audit et Conformité'
+        'Formulation et Évaluation de Projets',
+        'Programmation d\'Interfaces ERP',
+        'Statistiques Inférentielles',
+        'Internet des Objets (IoT)',
+        'Sécurité des Réseaux et Périphériques',
+        'Gestion des Centres de Données',
+        'Sécurité Préventive',
+        'Sécurité des Données',
+        'Conception Graphique Informatique',
+        'Anglais IV',
+        'Stage Professionnel'
       ]
     },
     {
       year: 'Année 4: Spécialisation Avancée',
       courses: [
-        'Piratage Éthique et Test de Pénétration',
-        'Réponse aux Incidents',
-        'Sécurité du Cloud Computing',
-        'Projet de Thèse en Cybersécurité',
-        'Stage Professionnel Supervisé'
+        'Droit Informatique ✓',
+        'Audit Informatique ✓',
+        'Atelier de Hacking Éthique ✓',
+        'Continuité Opérationnelle ✓',
+        '⏳ Pratique Professionnelle'
       ],
       current: true
     }
@@ -166,15 +208,24 @@ export function IPPProgramSection() {
               )}
             </div>
             <ul className="space-y-2">
-              {year.courses.map((course, i) => (
-                <li
-                  key={i}
-                  className="text-sm text-zinc-700 dark:text-zinc-300 flex items-start gap-2"
-                >
-                  <span className="text-teal-500 mt-1">▪</span>
-                  <span>{course}</span>
-                </li>
-              ))}
+              {year.courses.map((course, i) => {
+                const isPending = course.startsWith('⏳')
+                return (
+                  <li
+                    key={i}
+                    className={`text-sm flex items-start gap-2 ${
+                      isPending
+                        ? 'text-amber-600 dark:text-amber-400 font-semibold'
+                        : 'text-zinc-700 dark:text-zinc-300'
+                    }`}
+                  >
+                    <span className={`mt-1 ${isPending ? 'text-amber-500' : 'text-teal-500'}`}>
+                      {isPending ? '⏳' : '▪'}
+                    </span>
+                    <span>{isPending ? course.slice(2) : course}</span>
+                  </li>
+                )
+              })}
             </ul>
           </div>
         ))}
