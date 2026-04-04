@@ -10,15 +10,36 @@ export const translations = {
       articles: 'Artículos',
       projects: 'Proyectos',
       uses: 'Herramientas',
+      contact: 'Contacto',
+    },
+    // Home hero
+    home: {
+      title: 'Ingeniero en Informática | Especialista en Desarrollo Seguro',
+      description: 'Soy Robenson Louissaint, desarrollador {Full-Stack} con especialización en {Ciberseguridad}. Mi enfoque combina la arquitectura robusta del Stack {MERN} con auditorías preventivas y análisis de vulnerabilidades. Formado en {TripleTen} y en el {IPP}, transformo desafíos técnicos en aplicaciones escalables, seguras y de alto rendimiento.',
     },
     // About page
     about: {
-      title: 'Soy Robenson Louissaint, Junior Developer especialista en Ciberseguridad',
+      title: 'Soy Robenson Louissaint',
+      subtitle: 'Full-Stack Developer & Especialista en Ciberseguridad',
       bio: [
-        'Me apasiona crear soluciones seguras y eficientes. Actualmente soy estudiante de Ingeniería en Informática Mención Ciberseguridad en el Instituto Profesional Providencia (IPP), y he completado exitosamente el bootcamp de TripleTen en Software Engineering.',
-        'Mi interés en la programación comenzó desde joven, pero fue a través del bootcamp de TripleTen que adquirí habilidades prácticas en desarrollo full-stack. Aprendí a construir aplicaciones web robustas utilizando HTML, CSS, JavaScript, React, Node.js y MongoDB.',
-        'Lo que me diferencia es mi enfoque en la seguridad. No solo construyo código que funciona, sino código que es seguro desde el inicio. Mi especialización en Ciberseguridad me permite identificar y mitigar vulnerabilidades comunes en aplicaciones web.',
-        'Como Junior Developer, estoy listo para aportar valor inmediato a equipos que busquen desarrolladores apasionados, dedicados y comprometidos con la excelencia y la seguridad. Mi meta es crecer profesionalmente mientras ayudo a proteger los sistemas y datos que importan.',
+        'Me apasiona crear soluciones digitales donde la funcionalidad y la seguridad convergen. Actualmente, curso la Ingeniería en Informática (Mención Ciberseguridad) en el Instituto Profesional Providencia (IPP) y he consolidado mis capacidades técnicas a través del bootcamp de Software Engineering en TripleTen.',
+      ],
+      sections: [
+        {
+          icon: '🛡️',
+          title: 'Desarrollo con Mentalidad "Security-First"',
+          text: 'Lo que me diferencia es mi enfoque integral: no solo construyo aplicaciones que funcionan, sino sistemas resilientes desde su arquitectura. Mi especialización en Ciberseguridad me permite identificar y mitigar vulnerabilidades comunes (OWASP) durante el proceso de desarrollo, garantizando la protección de datos y sistemas críticos.',
+        },
+        {
+          icon: '💻',
+          title: 'Stack Tecnológico & Metodologías',
+          text: 'Especializado en el Stack MERN (MongoDB, Express, React, Node.js), domino las herramientas modernas para el desarrollo frontend y backend. Trabajo bajo metodologías ágiles, priorizando la entrega de código limpio, escalable y, sobre todo, seguro.',
+        },
+        {
+          icon: '🚀',
+          title: 'Mi Objetivo',
+          text: 'Mi meta es aportar valor estratégico a equipos que busquen excelencia técnica y un compromiso real con la seguridad informática. Estoy listo para enfrentar desafíos complejos donde el rendimiento y la integridad de los datos sean la prioridad.',
+        },
       ],
       contactTitle: 'Conecta conmigo',
       github: 'Sígueme en GitHub',
@@ -62,15 +83,36 @@ export const translations = {
       articles: 'Articles',
       projects: 'Projects',
       uses: 'Tools',
+      contact: 'Contact',
+    },
+    // Home hero
+    home: {
+      title: 'Computer Engineer | Secure Development Specialist',
+      description: "I'm Robenson Louissaint, a {Full-Stack} developer specializing in {Cybersecurity}. My approach combines robust {MERN} Stack architecture with preventive audits and vulnerability analysis. Trained at {TripleTen} and {IPP}, I turn technical challenges into scalable, secure, high-performance applications.",
     },
     // About page
     about: {
-      title: "I'm Robenson Louissaint, Junior Developer specialized in Cybersecurity",
+      title: "I'm Robenson Louissaint",
+      subtitle: 'Full-Stack Developer & Cybersecurity Specialist',
       bio: [
-        'I am passionate about creating secure and efficient solutions. I am currently a student of Computer Engineering with a Cybersecurity specialization at Instituto Profesional Providencia (IPP), and I have successfully completed TripleTen\'s Software Engineering bootcamp.',
-        'My interest in programming started early, but it was through the TripleTen bootcamp that I acquired practical skills in full-stack development. I learned to build robust web applications using HTML, CSS, JavaScript, React, Node.js, and MongoDB.',
-        'What sets me apart is my focus on security. I don\'t just write code that works, I write code that is secure from the start. My specialization in Cybersecurity allows me to identify and mitigate common vulnerabilities in web applications.',
-        'As a Junior Developer, I am ready to bring immediate value to teams seeking passionate, dedicated developers committed to excellence and security. My goal is to grow professionally while helping protect the systems and data that matter.',
+        'I am passionate about creating digital solutions where functionality and security converge. Currently pursuing Computer Engineering (Cybersecurity Specialization) at Instituto Profesional Providencia (IPP), I have consolidated my technical skills through TripleTen\'s Software Engineering bootcamp.',
+      ],
+      sections: [
+        {
+          icon: '🛡️',
+          title: '"Security-First" Development Mindset',
+          text: 'What sets me apart is my holistic approach: I don\'t just build applications that work, but resilient systems from the architecture up. My Cybersecurity specialization allows me to identify and mitigate common vulnerabilities (OWASP) during the development process, ensuring the protection of critical data and systems.',
+        },
+        {
+          icon: '💻',
+          title: 'Tech Stack & Methodologies',
+          text: 'Specialized in the MERN Stack (MongoDB, Express, React, Node.js), I master modern tools for frontend and backend development. I work under agile methodologies, prioritizing the delivery of clean, scalable, and above all, secure code.',
+        },
+        {
+          icon: '🚀',
+          title: 'My Goal',
+          text: 'My goal is to bring strategic value to teams seeking technical excellence and a real commitment to information security. I am ready to face complex challenges where performance and data integrity are the priority.',
+        },
       ],
       contactTitle: 'Connect with me',
       github: 'Follow me on GitHub',
@@ -114,15 +156,36 @@ export const translations = {
       articles: 'Articles',
       projects: 'Projets',
       uses: 'Outils',
+      contact: 'Contact',
+    },
+    // Home hero
+    home: {
+      title: 'Ingénieur Informatique | Spécialiste en Développement Sécurisé',
+      description: 'Je suis Robenson Louissaint, développeur {Full-Stack} spécialisé en {Cybersécurité}. Mon approche combine l\'architecture robuste du Stack {MERN} avec des audits préventifs et l\'analyse de vulnérabilités. Formé chez {TripleTen} et à l\'{IPP}, je transforme les défis techniques en applications évolutives, sécurisées et performantes.',
     },
     // About page
     about: {
-      title: 'Je suis Robenson Louissaint, Développeur Junior spécialisé en Cybersécurité',
+      title: 'Je suis Robenson Louissaint',
+      subtitle: 'Développeur Full-Stack & Spécialiste en Cybersécurité',
       bio: [
-        'Je suis passionné par la création de solutions sûres et efficaces. Je suis actuellement étudiant en Ingénierie Informatique avec spécialisation en Cybersécurité à l\'Instituto Profesional Providencia (IPP), et j\'ai réussi le bootcamp Software Engineering de TripleTen.',
-        'Mon intérêt pour la programmation a commencé tôt, mais c\'est grâce au bootcamp TripleTen que j\'ai acquis des compétences pratiques en développement full-stack. J\'ai appris à construire des applications web robustes en utilisant HTML, CSS, JavaScript, React, Node.js et MongoDB.',
-        'Ce qui me distingue, c\'est mon accent sur la sécurité. Je n\'écris pas seulement du code qui fonctionne, j\'écris du code qui est sûr dès le départ. Ma spécialisation en Cybersécurité me permet d\'identifier et d\'atténuer les vulnérabilités courantes dans les applications web.',
-        'En tant que Développeur Junior, je suis prêt à apporter une valeur immédiate aux équipes à la recherche de développeurs passionnés, dédiés et engagés envers l\'excellence et la sécurité. Mon objectif est de croître professionnellement tout en aidant à protéger les systèmes et les données qui comptent.',
+        'Je suis passionné par la création de solutions numériques où fonctionnalité et sécurité convergent. Actuellement en Ingénierie Informatique (Spécialisation Cybersécurité) à l\'Instituto Profesional Providencia (IPP), j\'ai consolidé mes compétences techniques grâce au bootcamp Software Engineering de TripleTen.',
+      ],
+      sections: [
+        {
+          icon: '🛡️',
+          title: 'Développement "Security-First"',
+          text: 'Ce qui me distingue, c\'est mon approche intégrale : je ne construis pas seulement des applications qui fonctionnent, mais des systèmes résilients dès l\'architecture. Ma spécialisation en Cybersécurité me permet d\'identifier et de mitiger les vulnérabilités courantes (OWASP) pendant le processus de développement, garantissant la protection des données et des systèmes critiques.',
+        },
+        {
+          icon: '💻',
+          title: 'Stack Technologique & Méthodologies',
+          text: 'Spécialisé dans le Stack MERN (MongoDB, Express, React, Node.js), je maîtrise les outils modernes pour le développement frontend et backend. Je travaille sous méthodologies agiles, priorisant la livraison de code propre, évolutif et surtout sécurisé.',
+        },
+        {
+          icon: '🚀',
+          title: 'Mon Objectif',
+          text: 'Mon objectif est d\'apporter une valeur stratégique aux équipes recherchant l\'excellence technique et un engagement réel envers la sécurité informatique. Je suis prêt à relever des défis complexes où la performance et l\'intégrité des données sont la priorité.',
+        },
       ],
       contactTitle: 'Connectez-vous avec moi',
       github: 'Me suivre sur GitHub',

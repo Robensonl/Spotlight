@@ -14,15 +14,49 @@ import portraitImage from '@/images/avatar.jpg'
 import { translations } from '@/lib/translations'
 import { useLanguage } from '@/context/LanguageContext'
 import { TypewriterText } from '@/components/TypewriterText'
+import { useEffect, useState, useRef } from 'react'
+
+function AnimatedSubtitle({ text, interval = 30000, delay = 1200 }) {
+  const [visible, setVisible] = useState(false)
+  const timerRef = useRef(null)
+
+  useEffect(() => {
+    function cycle() {
+      setVisible(false)
+      const showTimer = setTimeout(() => setVisible(true), delay)
+      return showTimer
+    }
+
+    const showTimer = cycle()
+    timerRef.current = setInterval(() => {
+      cycle()
+    }, interval)
+
+    return () => {
+      clearTimeout(showTimer)
+      clearInterval(timerRef.current)
+    }
+  }, [text, interval, delay])
+
+  return (
+    <p
+      className={`mt-3 text-lg font-bold tracking-wide sm:text-xl gradient-text transition-all duration-700 ${
+        visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'
+      }`}
+    >
+      {text}
+    </p>
+  )
+}
 
 function SocialLink({ className, href, children, icon: Icon }) {
   return (
     <li className={clsx(className, 'flex')}>
       <Link
         href={href}
-        className="group flex text-sm font-medium text-zinc-800 transition hover:text-teal-500 dark:text-zinc-200 dark:hover:text-teal-500"
+        className="group flex items-center text-sm font-medium text-zinc-800 transition-all duration-300 hover:text-teal-500 hover:translate-x-1 dark:text-zinc-200 dark:hover:text-teal-500"
       >
-        <Icon className="h-6 w-6 flex-none fill-zinc-500 transition group-hover:fill-teal-500" />
+        <Icon className="h-6 w-6 flex-none fill-zinc-500 transition-all duration-300 group-hover:fill-teal-500 group-hover:scale-110" />
         <span className="ml-4">{children}</span>
       </Link>
     </li>
@@ -40,6 +74,40 @@ function MailIcon(props) {
   )
 }
 
+function HighlightedParagraph({ text, index }) {
+  const highlights = [
+    'Ingeniería en Informática', 'Ciberseguridad', 'TripleTen', 'Software Engineering',
+    'Computer Engineering', 'Cybersecurity', 'Ingénierie Informatique', 'Cybersécurité',
+    'HTML', 'CSS', 'JavaScript', 'React', 'Node.js', 'MongoDB', 'Express',
+    'MERN', 'full-stack', 'full stack',
+    'OWASP', 'Security-First',
+    'IPP', 'Instituto Profesional Providencia',
+    'seguridad', 'seguro', 'security', 'secure', 'sécurité', 'sûr',
+    'resilientes', 'resilient', 'résilients',
+    'ágiles', 'agile', 'agiles',
+  ]
+
+  const regex = new RegExp(`(${highlights.map(h => h.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'gi')
+  const parts = text.split(regex)
+
+  return (
+    <p
+      className="animate-fade-in-up leading-relaxed"
+      style={{ animationDelay: `${(index + 1) * 150}ms` }}
+    >
+      {parts.map((part, i) =>
+        highlights.some(h => h.toLowerCase() === part.toLowerCase()) ? (
+          <span key={i} className="font-semibold text-teal-700 dark:text-teal-300">
+            {part}
+          </span>
+        ) : (
+          <span key={i}>{part}</span>
+        )
+      )}
+    </p>
+  )
+}
+
 export const dynamic = 'force-dynamic'
 
 export default function About() {
@@ -50,27 +118,52 @@ export default function About() {
     <Container className="mt-16 sm:mt-32">
       <div className="grid grid-cols-1 gap-y-16 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-y-12">
         <div className="lg:pl-20">
-          <div className="group max-w-xs cursor-pointer px-2.5 lg:max-w-none">
-            <Image
-              src={portraitImage}
-              alt=""
-              sizes="(min-width: 1024px) 32rem, 20rem"
-              className="aspect-square rotate-3 rounded-2xl bg-zinc-100 object-cover transition-all duration-500 ease-out group-hover:rotate-0 group-hover:scale-105 group-hover:rounded-3xl group-hover:shadow-2xl group-hover:shadow-teal-500/20 dark:bg-zinc-800 dark:group-hover:shadow-teal-400/20"
-            />
+          <div className="group mx-auto max-w-xs cursor-pointer px-2.5 lg:max-w-none">
+            <div className="avatar-circle mx-auto w-64 h-64 lg:w-80 lg:h-80 rounded-full">
+              <Image
+                src={portraitImage}
+                alt="Robenson Louissaint"
+                sizes="(min-width: 1024px) 20rem, 16rem"
+                className="h-full w-full rounded-full bg-zinc-100 object-cover shadow-xl transition-all duration-500 ease-out group-hover:scale-105 group-hover:shadow-2xl group-hover:shadow-teal-500/20 dark:bg-zinc-800 dark:group-hover:shadow-teal-400/20"
+              />
+            </div>
           </div>
         </div>
         <div className="lg:order-first lg:row-span-2">
-          <h1 className="text-4xl font-bold tracking-tight text-zinc-800 sm:text-5xl dark:text-zinc-100">
-            <TypewriterText text={t.about.title} speed={40} />
+          <h1 className="animate-fade-in-up text-4xl font-bold tracking-tight text-zinc-800 sm:text-5xl dark:text-zinc-100">
+            <TypewriterText text={t.about.title} speed={40} interval={30000} />
           </h1>
-          <div className="mt-6 space-y-7 text-base text-zinc-600 dark:text-zinc-400">
+          {t.about.subtitle && (
+            <AnimatedSubtitle text={t.about.subtitle} interval={30000} delay={1200} />
+          )}
+          <div className="mt-3 h-1 w-20 rounded-full bg-gradient-to-r from-teal-500 via-cyan-500 to-sky-500 animate-fade-in-up" style={{ animationDelay: '150ms' }} />
+          <div className="mt-8 space-y-6 text-base text-zinc-600 dark:text-zinc-400">
             {t.about.bio.map((paragraph, index) => (
-              <p key={index}>{paragraph}</p>
+              <HighlightedParagraph key={index} text={paragraph} index={index} />
             ))}
           </div>
+          {t.about.sections && (
+            <div className="mt-10 space-y-8">
+              {t.about.sections.map((section, index) => (
+                <div
+                  key={index}
+                  className="animate-fade-in-up"
+                  style={{ animationDelay: `${(t.about.bio.length + index + 1) * 150}ms` }}
+                >
+                  <h3 className="flex items-center gap-2 text-lg font-bold gradient-heading">
+                    <span className="text-xl">{section.icon}</span>
+                    {section.title}
+                  </h3>
+                  <div className="mt-2 text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+                    <HighlightedParagraph text={section.text} index={t.about.bio.length + index} />
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
         <div className="lg:pl-20">
-          <ul role="list">
+          <ul role="list" className="animate-fade-in-up" style={{ animationDelay: '600ms' }}>
             <SocialLink href="https://github.com/Robensonl" icon={GitHubIcon}>
               {t.about.github}
             </SocialLink>

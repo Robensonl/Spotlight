@@ -124,6 +124,7 @@ function MobileNavigation(props) {
             {/* <MobileNavItem href="/articles">{t.nav.articles}</MobileNavItem> */}
             <MobileNavItem href="/projects">{t.nav.projects}</MobileNavItem>
             <MobileNavItem href="/uses">{t.nav.uses}</MobileNavItem>
+            <MobileNavItem href="/#contacto">{t.nav.contact}</MobileNavItem>
           </ul>
         </nav>
       </PopoverPanel>
@@ -166,6 +167,7 @@ function DesktopNavigation(props) {
         {/* <NavItem href="/articles">{t.nav.articles}</NavItem> */}
         <NavItem href="/projects">{t.nav.projects}</NavItem>
         <NavItem href="/uses">{t.nav.uses}</NavItem>
+        <NavItem href="/#contacto">{t.nav.contact}</NavItem>
       </ul>
     </nav>
   )

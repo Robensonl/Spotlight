@@ -1,13 +1,19 @@
 'use client'
 
 import { TypewriterText } from '@/components/TypewriterText'
+import { translations } from '@/lib/translations'
+import { useLanguage } from '@/context/LanguageContext'
 
 export function HomeHeroTitle() {
+  const { language } = useLanguage()
+  const t = translations[language]
+
   return (
-    <h1 className="text-4xl font-bold tracking-tight text-zinc-800 sm:text-5xl dark:text-zinc-100">
+    <h1 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl leading-[1.15] gradient-text">
       <TypewriterText
-        text="Ingeniero en Informática | Especialista en Ciberseguridad"
+        text={t.home.title}
         speed={35}
+        interval={30000}
       />
     </h1>
   )

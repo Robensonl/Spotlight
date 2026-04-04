@@ -41,6 +41,7 @@ export function Footer() {
                 {/*<NavLink href="/articles">{t.nav.articles}</NavLink>*/}
                 <NavLink href="/projects">{t.nav.projects}</NavLink>
                 <NavLink href="/uses">{t.nav.uses}</NavLink>
+                <NavLink href="/#contacto">{t.nav.contact}</NavLink>
               </div>
               <CVDownloader />
               <p className="text-sm text-zinc-400 dark:text-zinc-500">

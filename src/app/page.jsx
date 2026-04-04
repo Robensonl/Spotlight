@@ -9,6 +9,7 @@ import { Card } from '@/components/Card'
 import { Container } from '@/components/Container'
 import { Newsletter } from '@/components/Newsletter'
 import { ResumeSection } from '@/components/ResumeSection'
+import { ContactSection } from '@/components/ContactSection'
 import {
   GitHubIcon,
   InstagramIcon,
@@ -23,6 +24,7 @@ import image5 from '@/images/photos/image-5.jpg'
 import { getAllArticles } from '@/lib/articles'
 import { formatDate } from '@/lib/formatDate'
 import { HomeHeroTitle } from '@/components/HomeHeroTitle'
+import { HeroDescription } from '@/components/HeroDescription'
 
 function MailIcon(props) {
   return (
@@ -112,9 +114,7 @@ export default async function Home() {
       <Container className="mt-9">
         <div className="max-w-2xl animate-fade-in-up">
           <HomeHeroTitle />
-          <p className="mt-6 text-base text-zinc-600 dark:text-zinc-400">
-            Soy Robenson Louissaint, estudiante de Ingeniería en Informática Mención Ciberseguridad en el Instituto Profesional(IPP). He completado exitosamente el Software Engineering Program de TripleTen. Me especializo en desarrollo full-stack, seguridad de aplicaciones web y análisis de vulnerabilidades.
-          </p>
+          <HeroDescription />
           <div className="mt-6 flex gap-6">
             {/* <SocialLink href="#" aria-label="Follow on X" icon={XIcon} /> */}
            {/* <SocialLink
@@ -137,17 +137,11 @@ export default async function Home() {
       </Container>
       <Photos />
       <Container className="mt-24 md:mt-28">
-        <div className="mx-auto grid max-w-xl grid-cols-1 gap-y-20 lg:max-w-none lg:grid-cols-2">
-          {/* Articles hidden — coming soon
-          <div className="flex flex-col gap-16">
-            {articles.map((article) => (
-              <Article key={article.slug} article={article} />
-            ))}
-          </div>
-          */}
-          <div className="space-y-10 lg:pl-16 xl:pl-24">
+        <div className="mx-auto grid max-w-xl grid-cols-1 gap-6 lg:max-w-4xl lg:grid-cols-2">
+          <ResumeSection />
+          <div className="space-y-6">
+            <ContactSection />
             <Newsletter />
-            <ResumeSection />
           </div>
         </div>
       </Container>

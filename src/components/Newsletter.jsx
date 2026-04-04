@@ -133,11 +133,16 @@ export function Newsletter() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-2xl border border-zinc-100 p-6 dark:border-zinc-700/40"
+      className="group relative overflow-hidden rounded-2xl border border-zinc-200/80 bg-white/50 p-6 shadow-sm backdrop-blur-sm transition-all duration-300 hover:shadow-xl hover:shadow-teal-500/10 dark:border-zinc-700/50 dark:bg-zinc-900/50 dark:hover:shadow-teal-400/10"
     >
-      <h2 className="flex text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-        <MailIcon className="h-6 w-6 flex-none" />
-        <span className="ml-3">{t.title}</span>
+      <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-teal-500 via-cyan-500 to-teal-500" />
+      <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-teal-500/5 via-transparent to-cyan-500/5 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+      <div className="relative">
+      <h2 className="flex items-center text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-teal-500 to-cyan-500 shadow-sm shadow-teal-500/20">
+          <MailIcon className="h-4 w-4 text-white" />
+        </div>
+        <span className="ml-3 gradient-heading font-bold">{t.title}</span>
       </h2>
       <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
         {t.description}
@@ -155,10 +160,18 @@ export function Newsletter() {
             aria-label={t.placeholder}
             required
             disabled={status === 'loading'}
-            className="w-full appearance-none rounded-[calc(var(--radius-md)-1px)] bg-white px-3 py-[calc(--spacing(2)-1px)] shadow-md shadow-zinc-800/5 outline outline-zinc-900/10 placeholder:text-zinc-400 focus:ring-4 focus:ring-teal-500/10 focus:outline-teal-500 disabled:opacity-50 sm:text-sm dark:bg-zinc-700/15 dark:text-zinc-200 dark:outline-zinc-700 dark:placeholder:text-zinc-500 dark:focus:ring-teal-400/10 dark:focus:outline-teal-400"
+            className="w-full appearance-none rounded-[calc(var(--radius-md)-1px)] bg-white px-3 py-[calc(--spacing(2)-1px)] shadow-md shadow-zinc-800/5 outline outline-zinc-900/10 placeholder:text-zinc-400 focus:ring-4 focus:ring-zinc-500/10 focus:outline-zinc-400 disabled:opacity-50 sm:text-sm dark:bg-zinc-700/15 dark:text-zinc-200 dark:outline-zinc-700 dark:placeholder:text-zinc-500 dark:focus:ring-zinc-500/10 dark:focus:outline-zinc-500"
           />
         </span>
-        <Button type="submit" className="ml-4 flex-none" disabled={status === 'loading'}>
+        <button
+          type="submit"
+          disabled={status === 'loading'}
+          className={`ml-4 flex-none inline-flex items-center gap-2 justify-center rounded-md py-2 px-3 text-sm font-semibold outline-offset-2 transition-all duration-300 ${
+            email.trim()
+              ? 'bg-teal-500 text-white hover:bg-teal-600 active:bg-teal-700 dark:bg-teal-500 dark:hover:bg-teal-400'
+              : 'bg-zinc-800 text-zinc-100 hover:bg-zinc-700 dark:bg-zinc-700 dark:hover:bg-zinc-600'
+          } disabled:opacity-50`}
+        >
           {status === 'loading' ? (
             <span className="flex items-center gap-2">
               <svg className="h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none">
@@ -170,13 +183,14 @@ export function Newsletter() {
           ) : (
             t.join
           )}
-        </Button>
+        </button>
       </div>
       {status === 'error' && (
         <p className="mt-3 text-sm text-red-500 dark:text-red-400">
           {message}
         </p>
       )}
+      </div>
     </form>
   )
 }

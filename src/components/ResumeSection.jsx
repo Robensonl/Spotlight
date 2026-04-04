@@ -46,10 +46,16 @@ const t = {
   es: {
     sectionTitle: 'Educación y Experiencia',
     downloadCV: 'Descargar CV',
+    freelance: {
+      company: 'Desarrollador Freelance',
+      title: 'Full Stack Developer',
+      start: 'Enero 2024',
+      end: 'Presente',
+    },
     tripleten: {
       company: 'TripleTen',
       title: 'Software Engineer Program (Completado)',
-      start: 'Marzo 2025',
+      start: 'Noviembre 2024',
       end: 'Febrero 2026',
     },
     ipp: {
@@ -62,10 +68,16 @@ const t = {
   en: {
     sectionTitle: 'Education & Experience',
     downloadCV: 'Download CV',
+    freelance: {
+      company: 'Freelance Developer',
+      title: 'Full Stack Developer',
+      start: 'January 2024',
+      end: 'Present',
+    },
     tripleten: {
       company: 'TripleTen',
       title: 'Software Engineer Program (Completed)',
-      start: 'March 2025',
+      start: 'November 2024',
       end: 'February 2026',
     },
     ipp: {
@@ -78,10 +90,16 @@ const t = {
   fr: {
     sectionTitle: 'Éducation et Expérience',
     downloadCV: 'Télécharger CV',
+    freelance: {
+      company: 'Développeur Freelance',
+      title: 'Développeur Full Stack',
+      start: 'Janvier 2024',
+      end: 'Présent',
+    },
     tripleten: {
       company: 'TripleTen',
       title: 'Programme Software Engineer (Terminé)',
-      start: 'Mars 2025',
+      start: 'Novembre 2024',
       end: 'Février 2026',
     },
     ipp: {
@@ -93,11 +111,33 @@ const t = {
   },
 }
 
-function RoleItem({ role }) {
+// Freelance icon component
+function CodeIcon(props) {
   return (
-    <li className="flex gap-4">
-      <div className="relative mt-1 flex h-10 w-10 flex-none items-center justify-center rounded-full shadow-md ring-1 shadow-zinc-800/5 ring-zinc-900/5 dark:border dark:border-zinc-700/50 dark:bg-zinc-800 dark:ring-0">
-        <Image src={role.logo} alt="" className="h-7 w-7" unoptimized />
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
+      <path
+        d="M8 4L4 12L8 20M16 4L20 12L16 20"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="stroke-teal-500"
+      />
+    </svg>
+  )
+}
+
+function RoleItem({ role, index }) {
+  return (
+    <li
+      className="flex gap-4 rounded-xl p-3 animate-fade-in-up transition-all duration-200 hover:bg-zinc-50/80 dark:hover:bg-zinc-800/40"
+      style={{ animationDelay: `${index * 150}ms` }}
+    >
+      <div className="relative mt-1 flex h-11 w-11 flex-none items-center justify-center rounded-full bg-white shadow-md ring-2 ring-teal-500/20 dark:bg-zinc-800 dark:ring-teal-400/20">
+        {role.logo ? (
+          <Image src={role.logo} alt="" className="h-7 w-7" unoptimized />
+        ) : role.icon ? (
+          <role.icon className="h-6 w-6" />
+        ) : null}
       </div>
       <dl className="flex flex-auto flex-wrap gap-x-2">
         <dt className="sr-only">Company</dt>
@@ -132,9 +172,9 @@ export function ResumeSection() {
       title: tr.tripleten.title,
       logo: logoTripleTen,
       startLabel: tr.tripleten.start,
-      startDateTime: '2025-03-01',
+      startDateTime: '2024-03-01',
       endLabel: tr.tripleten.end,
-      endDateTime: '2026-02-28',
+      endDateTime: '2025-02-28',
     },
     {
       company: tr.ipp.company,
@@ -148,20 +188,26 @@ export function ResumeSection() {
   ]
 
   return (
-    <div className="rounded-2xl border border-zinc-100 p-6 dark:border-zinc-700/40">
-      <h2 className="flex text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-        <BriefcaseIcon className="h-6 w-6 flex-none" />
-        <span className="ml-3">{tr.sectionTitle}</span>
+    <div className="group relative overflow-hidden rounded-2xl border border-zinc-200/80 bg-white/50 p-6 shadow-sm backdrop-blur-sm transition-all duration-300 hover:shadow-xl hover:shadow-teal-500/10 dark:border-zinc-700/50 dark:bg-zinc-900/50 dark:hover:shadow-teal-400/10">
+      <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-teal-500 via-cyan-500 to-teal-500" />
+      <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-teal-500/5 via-transparent to-cyan-500/5 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+      <div className="relative">
+      <h2 className="flex items-center text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-teal-500 to-cyan-500 shadow-sm shadow-teal-500/20">
+          <BriefcaseIcon className="h-4 w-4 text-white" />
+        </div>
+        <span className="ml-3 gradient-heading font-bold">{tr.sectionTitle}</span>
       </h2>
-      <ol className="mt-6 space-y-4">
+      <ol className="mt-6 space-y-2">
         {roles.map((role, roleIndex) => (
-          <RoleItem key={roleIndex} role={role} />
+          <RoleItem key={roleIndex} role={role} index={roleIndex} />
         ))}
       </ol>
       <Button href="/cv" variant="secondary" className="group mt-6 w-full">
         {tr.downloadCV}
         <ArrowDownIcon className="h-4 w-4 stroke-zinc-400 transition group-active:stroke-zinc-600 dark:group-hover:stroke-zinc-50 dark:group-active:stroke-zinc-50" />
       </Button>
+      </div>
     </div>
   )
 }
