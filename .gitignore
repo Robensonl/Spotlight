@@ -48,3 +48,6 @@ CHANGELOG.md
 # PowerShell scripts with local paths
 *.ps1
 update_*.ps1
+
+# Editor settings
+.vscode/
