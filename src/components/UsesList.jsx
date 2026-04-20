@@ -1,30 +1,34 @@
-'use client'
+﻿'use client'
 
 import Link from 'next/link'
 import { useLanguage } from '@/context/LanguageContext'
 import { translations } from '@/lib/translations'
-import { SimpleLayout } from '@/components/SimpleLayout'
+import { Container } from '@/components/Container'
 
 /* ─── Level config ──────────────────────────────────────── */
 const LEVEL = {
   expert: {
-    badge: 'bg-teal-100 text-teal-700 dark:bg-teal-900/40 dark:text-teal-300',
-    bar: 'bg-gradient-to-r from-teal-400 to-teal-500',
+    badge: 'bg-teal-400/25 text-teal-200 ring-1 ring-inset ring-teal-300/50',
+    bar: 'bg-gradient-to-r from-teal-300 to-teal-400',
+    barGlow: 'bar-teal-glow',
     label: { es: 'Experto', en: 'Expert', fr: 'Expert' },
   },
   advanced: {
-    badge: 'bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300',
-    bar: 'bg-gradient-to-r from-blue-400 to-blue-500',
+    badge: 'bg-teal-500/20 text-teal-300 ring-1 ring-inset ring-teal-400/40',
+    bar: 'bg-gradient-to-r from-teal-400 to-cyan-400',
+    barGlow: 'bar-teal-glow',
     label: { es: 'Avanzado', en: 'Advanced', fr: 'Avancé' },
   },
   intermediate: {
-    badge: 'bg-violet-100 text-violet-700 dark:bg-violet-900/40 dark:text-violet-300',
-    bar: 'bg-gradient-to-r from-violet-400 to-violet-500',
+    badge: 'bg-teal-600/20 text-teal-400 ring-1 ring-inset ring-teal-500/35',
+    bar: 'bg-gradient-to-r from-teal-500 to-teal-600',
+    barGlow: 'bar-teal-glow',
     label: { es: 'Intermedio', en: 'Intermediate', fr: 'Intermédiaire' },
   },
   basic: {
-    badge: 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300',
-    bar: 'bg-gradient-to-r from-amber-400 to-amber-500',
+    badge: 'bg-zinc-700/40 text-zinc-400 ring-1 ring-inset ring-zinc-500/30',
+    bar: 'bg-gradient-to-r from-zinc-500 to-zinc-600',
+    barGlow: '',
     label: { es: 'Básico', en: 'Basic', fr: 'Basique' },
   },
 }
@@ -33,31 +37,59 @@ const LEVEL = {
 const CAT = {
   frontend: {
     icon: '✨',
-    accentBar: 'bg-blue-500',
-    statBg: 'bg-blue-500/10 dark:bg-blue-500/15',
-    statText: 'text-blue-700 dark:text-blue-300',
-    divider: 'from-blue-500/50',
+    accentStrip: 'bg-gradient-to-r from-teal-500 via-teal-400 to-cyan-400',
+    cornerGlow: 'bg-teal-500',
+    iconRing: 'ring-teal-500/40',
+    dot: 'bg-teal-400',
+    footerBorder: 'border-teal-500/15',
+    statBg: 'bg-gradient-to-br from-teal-600/20 to-teal-500/8 ring-1 ring-inset ring-teal-500/20',
+    statText: 'text-teal-300',
+    divider: 'from-teal-500/60',
+    glow: 'glow-teal',
+    headingText: 'text-teal-400',
+    countBadge: 'bg-teal-500/20 text-teal-300 ring-1 ring-inset ring-teal-400/30',
   },
   backend: {
     icon: '⚙️',
-    accentBar: 'bg-violet-500',
-    statBg: 'bg-violet-500/10 dark:bg-violet-500/15',
-    statText: 'text-violet-700 dark:text-violet-300',
-    divider: 'from-violet-500/50',
+    accentStrip: 'bg-gradient-to-r from-teal-500 via-teal-400 to-cyan-400',
+    cornerGlow: 'bg-teal-500',
+    iconRing: 'ring-teal-500/40',
+    dot: 'bg-teal-400',
+    footerBorder: 'border-teal-500/15',
+    statBg: 'bg-gradient-to-br from-teal-600/20 to-teal-500/8 ring-1 ring-inset ring-teal-500/20',
+    statText: 'text-teal-300',
+    divider: 'from-teal-500/60',
+    glow: 'glow-teal',
+    headingText: 'text-teal-400',
+    countBadge: 'bg-teal-500/20 text-teal-300 ring-1 ring-inset ring-teal-400/30',
   },
   security: {
-    icon: '🔒',
-    accentBar: 'bg-red-500',
-    statBg: 'bg-red-500/10 dark:bg-red-500/15',
-    statText: 'text-red-700 dark:text-red-300',
-    divider: 'from-red-500/50',
+    icon: '🔐',
+    accentStrip: 'bg-gradient-to-r from-teal-500 via-teal-400 to-cyan-400',
+    cornerGlow: 'bg-teal-500',
+    iconRing: 'ring-teal-500/40',
+    dot: 'bg-teal-400',
+    footerBorder: 'border-teal-500/15',
+    statBg: 'bg-gradient-to-br from-teal-600/20 to-teal-500/8 ring-1 ring-inset ring-teal-500/20',
+    statText: 'text-teal-300',
+    divider: 'from-teal-500/60',
+    glow: 'glow-teal',
+    headingText: 'text-teal-400',
+    countBadge: 'bg-teal-500/20 text-teal-300 ring-1 ring-inset ring-teal-400/30',
   },
   tools: {
     icon: '🛠️',
-    accentBar: 'bg-emerald-500',
-    statBg: 'bg-emerald-500/10 dark:bg-emerald-500/15',
-    statText: 'text-emerald-700 dark:text-emerald-300',
-    divider: 'from-emerald-500/50',
+    accentStrip: 'bg-gradient-to-r from-teal-500 via-teal-400 to-cyan-400',
+    cornerGlow: 'bg-teal-500',
+    iconRing: 'ring-teal-500/40',
+    dot: 'bg-teal-400',
+    footerBorder: 'border-teal-500/15',
+    statBg: 'bg-gradient-to-br from-teal-600/20 to-teal-500/8 ring-1 ring-inset ring-teal-500/20',
+    statText: 'text-teal-300',
+    divider: 'from-teal-500/60',
+    glow: 'glow-teal',
+    headingText: 'text-teal-400',
+    countBadge: 'bg-teal-500/20 text-teal-300 ring-1 ring-inset ring-teal-400/30',
   },
 }
 
@@ -68,9 +100,9 @@ const ALL_TOOLS = [
     title: 'React',
     icon: '⚛️',
     iconBg: 'bg-cyan-400/10',
-    proficiency: 82,
+    proficiency: 60,
     projects: 4,
-    level: 'advanced',
+    level: 'intermediate',
     category: 'frontend',
     docs: 'https://react.dev',
     desc: {
@@ -83,9 +115,9 @@ const ALL_TOOLS = [
     title: 'Next.js',
     icon: '▲',
     iconBg: 'bg-zinc-200/80 dark:bg-zinc-700/50',
-    proficiency: 78,
+    proficiency: 45,
     projects: 2,
-    level: 'advanced',
+    level: 'intermediate',
     category: 'frontend',
     docs: 'https://nextjs.org/docs',
     desc: {
@@ -98,9 +130,9 @@ const ALL_TOOLS = [
     title: 'Tailwind CSS',
     icon: '🎨',
     iconBg: 'bg-sky-400/10',
-    proficiency: 88,
+    proficiency: 50,
     projects: 5,
-    level: 'expert',
+    level: 'intermediate',
     category: 'frontend',
     docs: 'https://tailwindcss.com/docs',
     desc: {
@@ -114,9 +146,9 @@ const ALL_TOOLS = [
     title: 'Node.js',
     icon: '🟢',
     iconBg: 'bg-green-400/10',
-    proficiency: 75,
+    proficiency: 65,
     projects: 4,
-    level: 'advanced',
+    level: 'intermediate',
     category: 'backend',
     docs: 'https://nodejs.org/docs',
     desc: {
@@ -129,9 +161,9 @@ const ALL_TOOLS = [
     title: 'Express',
     icon: '⚡',
     iconBg: 'bg-zinc-200/80 dark:bg-zinc-700/50',
-    proficiency: 78,
-    projects: 4,
-    level: 'advanced',
+    proficiency: 65,
+    projects: 2,
+    level: 'intermediate',
     category: 'backend',
     docs: 'https://expressjs.com',
     desc: {
@@ -159,7 +191,7 @@ const ALL_TOOLS = [
     title: 'PostgreSQL',
     icon: '🐘',
     iconBg: 'bg-blue-400/10',
-    proficiency: 60,
+    proficiency: 55,
     projects: 2,
     level: 'intermediate',
     category: 'backend',
@@ -170,14 +202,29 @@ const ALL_TOOLS = [
       fr: 'Modélisation relationnelle, JOINs complexes, index, transactions et procédures stockées.',
     },
   },
+  {
+    title: 'Python',
+    icon: '🐍',
+    iconBg: 'bg-yellow-400/10',
+    proficiency: 55,
+    projects: 1,
+    level: 'basic',
+    category: 'backend',
+    docs: 'https://docs.python.org/3/',
+    desc: {
+      es: 'Scripting, automatización y fundamentos de desarrollo backend con Flask y manejo de datos.',
+      en: 'Scripting, automation and backend development fundamentals with Flask and data handling.',
+      fr: 'Scripting, automatisation et fondamentaux du développement backend avec Flask et gestion de données.',
+    },
+  },
   // ── Security ──────────────────────────────────────────────
   {
     title: 'OWASP Top 10',
     icon: '🔐',
     iconBg: 'bg-red-400/10',
-    proficiency: 80,
+    proficiency: 65,
     projects: 3,
-    level: 'advanced',
+    level: 'intermediate',
     category: 'security',
     docs: 'https://owasp.org/www-project-top-ten/',
     desc: {
@@ -190,9 +237,9 @@ const ALL_TOOLS = [
     title: 'Burp Suite',
     icon: '🛡️',
     iconBg: 'bg-orange-400/10',
-    proficiency: 62,
+    proficiency: 45,
     projects: 2,
-    level: 'intermediate',
+    level: 'basic',
     category: 'security',
     docs: 'https://portswigger.net/burp/documentation',
     desc: {
@@ -205,9 +252,9 @@ const ALL_TOOLS = [
     title: 'Snyk',
     icon: '🔍',
     iconBg: 'bg-violet-400/10',
-    proficiency: 65,
+    proficiency: 55,
     projects: 2,
-    level: 'intermediate',
+    level: 'basic',
     category: 'security',
     docs: 'https://docs.snyk.io',
     desc: {
@@ -221,9 +268,9 @@ const ALL_TOOLS = [
     title: 'VS Code',
     icon: '💻',
     iconBg: 'bg-blue-400/10',
-    proficiency: 95,
+    proficiency: 85,
     projects: 10,
-    level: 'expert',
+    level: 'advanced',
     category: 'tools',
     docs: 'https://code.visualstudio.com/docs',
     desc: {
@@ -285,16 +332,20 @@ const CATEGORIES = ['frontend', 'backend', 'security', 'tools']
 function StatBox({ cat, count, label }) {
   const c = CAT[cat]
   return (
-    <div className={`flex flex-col items-center justify-center rounded-xl px-3 py-5 ${c.statBg}`}>
-      <span className="mb-1 text-2xl leading-none">{c.icon}</span>
-      <span className={`mt-1 text-3xl font-bold tabular-nums leading-none ${c.statText}`}>{count}</span>
-      <span className={`mt-1.5 text-center text-xs font-medium ${c.statText} opacity-80`}>{label}</span>
+    <div className={`group relative flex flex-col items-center justify-center overflow-hidden rounded-2xl px-3 py-7 transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-xl ${c.statBg}`}>
+      {/* Corner glow */}
+      <div className={`pointer-events-none absolute -right-4 -top-4 h-16 w-16 rounded-full opacity-20 blur-xl ${c.cornerGlow}`} />
+      <span className="mb-2 text-3xl leading-none transition-transform duration-300 group-hover:scale-110 group-hover:-translate-y-0.5">
+        {c.icon}
+      </span>
+      <span className={`text-4xl font-black tabular-nums leading-none ${c.statText}`}>{count}</span>
+      <span className={`mt-2 text-center text-xs font-semibold ${c.statText} opacity-75`}>{label}</span>
     </div>
   )
 }
 
 /* ─── Tool card ────────────────────────────────────────── */
-function ToolCard({ tool, language }) {
+function ToolCard({ tool, language, barIndex = 0, cardIndex = 0 }) {
   const lv = LEVEL[tool.level]
   const catCfg = CAT[tool.category]
 
@@ -308,60 +359,64 @@ function ToolCard({ tool, language }) {
   const docsLabel = language === 'es' ? 'Documentación' : language === 'fr' ? 'Documentation' : 'Docs'
 
   return (
-    <div className="card-shine group relative flex flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-xl dark:border-zinc-700/60 dark:bg-zinc-900">
-      {/* Left colored accent bar */}
-      <div className={`absolute inset-y-0 left-0 w-1 ${catCfg.accentBar}`} />
+    <div
+      className={`card-shine ${catCfg.glow} animate-fade-in-up group relative flex flex-col overflow-hidden rounded-2xl border border-zinc-800/80 bg-zinc-900 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-2xl`}
+      style={{ animationDelay: `${cardIndex * 0.1}s` }}
+    >
+      {/* Full-width gradient top strip */}
+      <div className={`h-0.5 w-full ${catCfg.accentStrip}`} />
+
+      {/* Subtle corner ambient glow */}
+      <div className={`pointer-events-none absolute right-0 top-0 h-28 w-28 rounded-bl-full opacity-8 blur-2xl ${catCfg.cornerGlow}`} />
 
       {/* Card body */}
-      <div className="flex flex-1 flex-col pl-6 pr-5 pt-5">
-        {/* Header row: icon + title + level badge */}
-        <div className="mb-3 flex items-start gap-3">
+      <div className="flex flex-1 flex-col px-5 pt-5">
+        {/* Header: icon + title + badge */}
+        <div className="mb-4 flex items-start gap-3">
           <span
-            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-xl ${tool.iconBg} transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-110`}
+            className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-xl ${tool.iconBg} ${catCfg.iconRing} ring-1 ring-inset transition-all duration-300 group-hover:scale-110 group-hover:ring-2 group-hover:-translate-y-0.5`}
           >
             {tool.icon}
           </span>
-          <div className="min-w-0 flex-1 pt-0.5">
-            <div className="flex items-center justify-between gap-2">
-              <h3 className="truncate text-base font-semibold leading-tight text-zinc-900 dark:text-white">
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center justify-between gap-2 mb-2">
+              <h3 className="truncate text-base font-bold leading-tight text-white">
                 {tool.title}
               </h3>
-              <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold ${lv.badge}`}>
+              <span className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-bold ${lv.badge}`}>
                 {lv.label[language]}
               </span>
             </div>
-            {/* Proficiency bar */}
-            <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-700/60">
-              <div
-                className={`h-full rounded-full ${lv.bar}`}
-                style={{ width: `${tool.proficiency}%` }}
-              />
+            {/* Progress bar + percentage */}
+            <div className="flex items-center gap-2">
+              <div className="h-2 flex-1 overflow-hidden rounded-full bg-zinc-800">
+                <div
+                  className={`animate-bar-fill h-full rounded-full ${lv.bar} ${lv.barGlow}`}
+                  style={{ width: `${tool.proficiency}%`, animationDelay: `${0.5 + barIndex * 0.15}s` }}
+                />
+              </div>
+              <span className="shrink-0 text-[10px] font-bold text-zinc-500">{tool.proficiency}%</span>
             </div>
           </div>
         </div>
 
         {/* Description */}
-        <p className="flex-1 pb-5 text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">
+        <p className="flex-1 pb-5 text-sm leading-relaxed text-zinc-400">
           {tool.desc[language]}
         </p>
       </div>
 
       {/* Footer */}
-      <div className="flex items-center justify-between border-t border-zinc-100 pl-6 pr-5 py-3 dark:border-zinc-700/40">
-        <span className="flex items-center gap-1.5 text-xs text-zinc-400 dark:text-zinc-500">
-          <svg className="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 16 16">
-            <rect x="1" y="1" width="6" height="6" rx="1" />
-            <rect x="9" y="1" width="6" height="6" rx="1" />
-            <rect x="1" y="9" width="6" height="6" rx="1" />
-            <rect x="9" y="9" width="6" height="6" rx="1" />
-          </svg>
+      <div className={`flex items-center justify-between border-t ${catCfg.footerBorder} bg-zinc-900/60 px-5 py-3`}>
+        <span className="flex items-center gap-2 text-xs text-zinc-500">
+          <span className={`h-1.5 w-1.5 rounded-full ${catCfg.dot}`} />
           {projLabel}
         </span>
         <Link
           href={tool.docs}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-1 text-xs font-medium text-teal-600 transition-colors hover:text-teal-500 dark:text-teal-400 dark:hover:text-teal-300"
+          className={`flex items-center gap-1 text-xs font-semibold ${catCfg.statText} transition-colors hover:opacity-80`}
         >
           {docsLabel}
           <svg className="h-3 w-3" fill="none" viewBox="0 0 12 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -374,21 +429,30 @@ function ToolCard({ tool, language }) {
 }
 
 /* ─── Category section ─────────────────────────────────── */
-function CategorySection({ cat, tools, language, title }) {
+function CategorySection({ cat, tools, language, title, catIndex = 0 }) {
   const c = CAT[cat]
   return (
-    <section>
-      <div className="mb-5 flex items-center gap-3">
-        <span className="text-2xl leading-none">{c.icon}</span>
-        <h2 className="text-xl font-bold text-zinc-800 dark:text-zinc-100">{title}</h2>
-        <span className={`ml-auto rounded-full px-2.5 py-1 text-xs font-bold ${c.statBg} ${c.statText}`}>
+    <section className="animate-fade-in-up" style={{ animationDelay: `${catIndex * 0.15}s` }}>
+      {/* Section heading */}
+      <div className="mb-6 flex items-center gap-3">
+        <div className={`flex h-10 w-10 items-center justify-center rounded-xl text-xl ${c.statBg}`}>
+          {c.icon}
+        </div>
+        <h2 className={`text-2xl font-bold ${c.headingText}`}>{title}</h2>
+        <span className={`ml-auto rounded-full px-3 py-1 text-xs font-bold ${c.countBadge}`}>
           {tools.length}
         </span>
       </div>
-      <div className={`mb-6 h-px bg-gradient-to-r ${c.divider} to-transparent`} />
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        {tools.map((tool) => (
-          <ToolCard key={tool.title} tool={tool} language={language} />
+      <div className={`mb-8 h-px bg-gradient-to-r ${c.divider} to-transparent`} />
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+        {tools.map((tool, i) => (
+          <ToolCard
+            key={tool.title}
+            tool={tool}
+            language={language}
+            barIndex={i}
+            cardIndex={catIndex * 4 + i}
+          />
         ))}
       </div>
     </section>
@@ -407,124 +471,44 @@ export function UsesList() {
   })
 
   return (
-    <SimpleLayout title={t.uses.title} intro={t.uses.intro}>
-      {/* Stats overview */}
-      <div className="mb-16 grid grid-cols-2 gap-4 sm:grid-cols-4">
+    <Container className="mt-16 sm:mt-32">
+
+      {/* ── Animated header ──────────────────────────────── */}
+      <header className="relative max-w-2xl">
+        <div className="pointer-events-none absolute -left-8 -top-4 h-40 w-40 rounded-full bg-teal-500/10 blur-3xl" />
+        <div className="relative">
+          <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
+            <span className="uses-title-cycle">{t.uses.title}</span>
+          </h1>
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-zinc-400">
+            {t.uses.intro}
+          </p>
+          <div className="mt-8 h-px w-24 bg-gradient-to-r from-teal-400 to-transparent" />
+        </div>
+      </header>
+
+      {/* ── Stats overview ────────────────────────────────── */}
+      <div className="mt-14 mb-16 grid grid-cols-2 gap-4 sm:grid-cols-4">
         {CATEGORIES.map((cat) => (
           <StatBox key={cat} cat={cat} count={byCategory[cat].length} label={cats[cat]} />
         ))}
       </div>
 
-      {/* Category sections */}
+      {/* ── Category sections ─────────────────────────────── */}
       <div className="space-y-16">
-        {CATEGORIES.map((cat) => (
+        {CATEGORIES.map((cat, i) => (
           <CategorySection
             key={cat}
             cat={cat}
             tools={byCategory[cat]}
             language={language}
             title={cats[cat]}
+            catIndex={i}
           />
         ))}
       </div>
-    </SimpleLayout>
+
+    </Container>
   )
 }
-
-
-const toolsData = {
-  frontend: [
-    {
-      title: 'React',
-      description: 'JavaScript library for building user interfaces with component-based architecture.',
-      icon: '⚛️',
-      category: 'frontend',
-    },
-    {
-      title: 'Next.js',
-      description: 'Full-stack framework for building fast, scalable web applications with React.',
-      icon: '▲',
-      category: 'frontend',
-    },
-    {
-      title: 'Tailwind CSS',
-      description: 'Utility-first CSS framework for rapid UI development and responsive design.',
-      icon: '🎨',
-      category: 'frontend',
-    },
-  ],
-  backend: [
-    {
-      title: 'Node.js',
-      description: 'JavaScript runtime for building fast and scalable server-side applications.',
-      icon: '🟢',
-      category: 'backend',
-    },
-    {
-      title: 'Express',
-      description: 'Minimalist web framework for Node.js for building simple, elegant APIs.',
-      icon: '⚡',
-      category: 'backend',
-    },
-    {
-      title: 'MongoDB',
-      description: 'NoSQL database for flexible and scalable data storage solutions.',
-      icon: '🍃',
-      category: 'backend',
-    },
-    {
-      title: 'PostgreSQL',
-      description: 'Powerful open-source relational database for structured data management.',
-      icon: '🐘',
-      category: 'backend',
-    },
-  ],
-  security: [
-    {
-      title: 'OWASP',
-      description: 'Open Web Application Security Project resources for learning web vulnerabilities.',
-      icon: '🔐',
-      category: 'security',
-    },
-    {
-      title: 'Burp Suite',
-      description: 'Professional web security testing platform for identifying vulnerabilities.',
-      icon: '🛡️',
-      category: 'security',
-    },
-    {
-      title: 'Snyk',
-      description: 'Developer-first security tool for scanning and fixing code vulnerabilities.',
-      icon: '🔍',
-      category: 'security',
-    },
-  ],
-  tools: [
-    {
-      title: 'VS Code',
-      description: 'Code editor with excellent TypeScript support and rich extension ecosystem.',
-      icon: '💻',
-      category: 'tools',
-    },
-    {
-      title: 'Git',
-      description: 'Version control system for tracking changes and team collaboration.',
-      icon: '📦',
-      category: 'tools',
-    },
-    {
-      title: 'Docker',
-      description: 'Containerization platform for building, shipping, and running applications.',
-      icon: '🐳',
-      category: 'tools',
-    },
-    {
-      title: 'Postman',
-      description: 'API testing and documentation tool for developing and testing APIs.',
-      icon: '📬',
-      category: 'tools',
-    },
-  ],
-}
-
 

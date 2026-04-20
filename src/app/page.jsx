@@ -1,26 +1,18 @@
-import Image from 'next/image'
 import Link from 'next/link'
-import clsx from 'clsx'
 
 export const dynamic = 'force-dynamic'
 
-import { Button } from '@/components/Button'
-import { Card } from '@/components/Card'
 import { Container } from '@/components/Container'
 import { Newsletter } from '@/components/Newsletter'
 import { ResumeSection } from '@/components/ResumeSection'
 import { ContactSection } from '@/components/ContactSection'
+import { PhotosGrid } from '@/components/PhotosGrid'
 import {
   GitHubIcon,
   InstagramIcon,
   LinkedInIcon,
   XIcon,
 } from '@/components/SocialIcons'
-import image1 from '@/images/photos/image-1.jpg'
-import image2 from '@/images/photos/image-2.jpg'
-import image3 from '@/images/photos/image-3.jpg'
-import image4 from '@/images/photos/image-4.jpg'
-import image5 from '@/images/photos/image-5.jpg'
 import { getAllArticles } from '@/lib/articles'
 import { formatDate } from '@/lib/formatDate'
 import { HomeHeroTitle } from '@/components/HomeHeroTitle'
@@ -72,39 +64,7 @@ function SocialLink({ icon: Icon, ...props }) {
   )
 }
 
-function Photos() {
-  let rotations = ['rotate-2', '-rotate-2', 'rotate-2', 'rotate-2', '-rotate-2']
-  let alts = [
-    'Programming code on screen',
-    'Cybersecurity and digital protection',
-    'Developer workspace and coding setup',
-    'Server room and network infrastructure',
-    'Terminal and command line interface',
-  ]
 
-  return (
-    <div className="mt-16 sm:mt-20">
-      <div className="-my-4 flex justify-center gap-5 overflow-hidden py-4 sm:gap-8">
-        {[image1, image2, image3, image4, image5].map((image, imageIndex) => (
-          <div
-            key={image.src}
-            className={clsx(
-              'group relative aspect-9/10 w-44 flex-none cursor-pointer overflow-hidden rounded-xl bg-zinc-100 shadow-md transition-all duration-500 ease-out hover:z-10 hover:scale-105 hover:rotate-0 hover:shadow-2xl sm:w-72 sm:rounded-2xl dark:bg-zinc-800 dark:shadow-zinc-900/40 dark:hover:shadow-zinc-900/80',
-              rotations[imageIndex % rotations.length],
-            )}
-          >
-            <Image
-              src={image}
-              alt={alts[imageIndex]}
-              sizes="(min-width: 640px) 18rem, 11rem"
-              className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
-            />
-          </div>
-        ))}
-      </div>
-    </div>
-  )
-}
 
 export default async function Home() {
   let articles = (await getAllArticles()).slice(0, 4)
@@ -135,7 +95,7 @@ export default async function Home() {
           </div>
         </div>
       </Container>
-      <Photos />
+      <PhotosGrid />
       <Container className="mt-24 md:mt-28">
         <div className="mx-auto grid max-w-xl grid-cols-1 gap-6 lg:max-w-4xl lg:grid-cols-2">
           <ResumeSection />
