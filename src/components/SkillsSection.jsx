@@ -46,25 +46,25 @@ export function SkillsSection() {
 
   return (
     <div className="space-y-6">
-      <h3 className="text-2xl font-bold text-zinc-900 dark:text-white">
+      <h3 className="text-2xl font-bold text-[#F8FAFC]">
         {currentLabels.skills}
       </h3>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {skillCategories.map((category, idx) => (
           <div
             key={idx}
-            className="group rounded-lg border border-zinc-200 p-4 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-teal-400 hover:shadow-md hover:shadow-teal-500/10 dark:border-zinc-700 dark:hover:border-teal-500 dark:hover:shadow-teal-400/10"
+            className="group rounded-lg border border-[#1E293B] bg-[#131922] p-4 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#06B6D4]/50"
           >
-            <h4 className="font-bold text-zinc-900 dark:text-white mb-3">
+            <h4 className="mb-3 font-bold text-[#F8FAFC]">
               {category.title}
             </h4>
             <ul className="space-y-2">
               {category.skills.map((skill, i) => (
                 <li
                   key={i}
-                  className="flex items-center gap-2 text-sm text-zinc-700 transition-colors duration-200 hover:text-teal-600 dark:text-zinc-300 dark:hover:text-teal-400"
+                  className="inline-flex items-center gap-2 rounded-lg border border-[#1E293B] bg-[#0F172A] px-3 py-1.5 text-sm font-medium text-[#F8FAFC] transition-colors duration-200 hover:border-[#06B6D4]/50"
                 >
-                  <span className="h-1.5 w-1.5 flex-shrink-0 rounded-full bg-teal-500 transition-transform duration-200 group-hover:scale-125"></span>
+                  <span className="h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#06B6D4]"></span>
                   {skill}
                 </li>
               ))}

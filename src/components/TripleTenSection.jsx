@@ -24,24 +24,31 @@ const content = {
     description: 'Bootcamp intensif de développement web full-stack axé sur des projets pratiques et les technologies modernes de l\'industrie.',
     skillsTitle: 'Hard Skills',
   },
+  ht: {
+    title: 'TripleTen - Pwogram Software Engineering',
+    period: 'Novanm 2024 – Fevriye 2026',
+    status: 'Fini',
+    description: 'Pwogram entansif nan devlopman web full-stack, ak pwojè pratik ak teknoloji modèn endistri a itilize.',
+    skillsTitle: 'Konpetans teknik',
+  },
 }
 
 const hardSkills = [
-  { name: 'JavaScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg' },
-  { name: 'Git', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg' },
-  { name: 'React', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg' },
-  { name: 'Node.js and Express.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg' },
-  { name: 'MongoDB', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg' },
-  { name: 'Chrome DevTools', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/chrome/chrome-original.svg' },
-  { name: 'GitHub', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg' },
-  { name: 'Bash', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bash/bash-original.svg' },
-  { name: 'Google Cloud', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/googlecloud/googlecloud-original.svg' },
-  { name: 'Jest', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jest/jest-plain.svg' },
-  { name: 'REST API', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg' },
-  { name: 'GitHub Copilot', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg' },
-  { name: 'HTML', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg' },
-  { name: 'CSS3', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg' },
-  { name: 'RAG', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg' },
+  'JavaScript',
+  'Git',
+  'React',
+  'Node.js and Express.js',
+  'MongoDB',
+  'Chrome DevTools',
+  'GitHub',
+  'Bash',
+  'Google Cloud',
+  'Jest',
+  'REST API',
+  'GitHub Copilot',
+  'HTML',
+  'CSS3',
+  'RAG',
 ]
 
 export function TripleTenSection() {
@@ -55,38 +62,33 @@ export function TripleTenSection() {
       <div className="relative">
       <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
         <div className="space-y-2">
-          <h3 className="text-2xl font-bold text-zinc-900 dark:text-white">
+          <h3 className="text-2xl font-bold text-[#F8FAFC]">
             {t.title}
           </h3>
-          <p className="text-sm text-zinc-500 dark:text-zinc-400">
+          <p className="text-base text-[#94A3B8]">
             {t.period}
           </p>
         </div>
-        <span className="inline-flex items-center self-start rounded-full bg-gradient-to-r from-teal-500 to-emerald-500 px-4 py-1.5 text-sm font-bold text-white shadow-md shadow-teal-500/20">
+        <span className="inline-flex items-center self-start rounded-full border border-[#1E293B] bg-[#0F172A] px-3 py-1.5 text-sm font-medium text-[#F8FAFC]">
           ✓ {t.status}
         </span>
       </div>
 
-      <p className="mt-5 leading-relaxed text-zinc-600 dark:text-zinc-300">
+      <p className="mt-5 max-w-3xl text-base leading-relaxed text-[#CBD5E1]">
         {t.description}
       </p>
 
       <div className="mt-6">
-        <h4 className="mb-4 text-sm font-semibold text-zinc-700 dark:text-zinc-300">
+        <h4 className="mb-4 text-base font-semibold text-[#F8FAFC]">
           {t.skillsTitle}
         </h4>
         <div className="flex flex-wrap gap-2">
           {hardSkills.map((skill) => (
             <span
-              key={skill.name}
-              className="group/skill inline-flex items-center gap-2 rounded-lg border border-zinc-200/80 bg-white/60 px-3 py-1.5 text-sm font-medium text-zinc-700 shadow-sm transition-all duration-200 hover:border-teal-500/40 hover:bg-teal-50/60 hover:text-teal-700 hover:shadow-md dark:border-zinc-700/50 dark:bg-zinc-800/60 dark:text-zinc-300 dark:hover:border-teal-400/40 dark:hover:bg-teal-900/20 dark:hover:text-teal-300"
+              key={skill}
+              className="inline-flex items-center rounded-lg border border-[#1E293B] bg-[#0F172A] px-3 py-1.5 text-sm font-medium text-[#F8FAFC] transition-colors duration-200 hover:border-[#06B6D4]/50"
             >
-              <img 
-                src={skill.icon} 
-                alt={skill.name} 
-                className="h-4 w-4 transition-transform duration-200 group-hover/skill:scale-110"
-              />
-              {skill.name}
+              {skill}
             </span>
           ))}
         </div>

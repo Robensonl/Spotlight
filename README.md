@@ -1,11 +1,11 @@
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=24&duration=3000&pause=1000&color=14B8A6&center=true&vCenter=true&width=700&lines=Hola%2C+soy+Robenson+Louissaint+%F0%9F%91%8B;Ingeniero+en+Inform%C3%A1tica;Especialista+en+Ciberseguridad;Full+Stack+Developer" alt="Typing SVG" />
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=24&duration=3000&pause=1000&color=14B8A6&center=true&vCenter=true&width=700&lines=Hola%2C+soy+Robenson+Louissaint+%F0%9F%91%8B;Ingeniero+en+Inform%C3%A1tica;DevSecOps+Engineer;Application+Security" alt="Typing SVG" />
 
 <br/>
 
 [![Next.js](https://img.shields.io/badge/Next.js-15-black?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org)
-[![React](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://reactjs.org)
+[![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com)
 [![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org)
 [![MongoDB](https://img.shields.io/badge/MongoDB-4EA94B?style=for-the-badge&logo=mongodb&logoColor=white)](https://mongodb.com)
@@ -17,9 +17,9 @@
 
 ## 👨‍💻 Sobre mí
 
-Soy **Robenson Louissaint**, estudiante de **Ingeniería en Informática Mención Ciberseguridad** en el Instituto Profesional Providencia (IPP). He completado exitosamente el **Software Engineering Program de TripleTen**, desarrollando habilidades sólidas en desarrollo full-stack y seguridad de aplicaciones web.
+Soy **Robenson Louissaint**, Ingeniero en Informática con mención en Ciberseguridad, titulado con **Distinción Máxima** por el Instituto Profesional Providencia (IPP) en 2026. Me especializo en **DevSecOps** y **Application Security**. También completé el **Software Engineering Program de TripleTen**.
 
-🎯 **Objetivo profesional:** Busco oportunidades para crecer como **Desarrollador Full Stack** y **Especialista en Ciberseguridad**, aportando código limpio, seguro y soluciones innovadoras.
+🎯 **Perfil profesional:** **DevSecOps Engineer | Application Security**, con enfoque en integrar controles de seguridad durante todo el ciclo de vida del software.
 
 ---
 
@@ -29,11 +29,12 @@ Soy **Robenson Louissaint**, estudiante de **Ingeniería en Informática Menció
 
 | 🎯 Métrica | 📈 Valor |
 |:---|:---|
-| ✅ Proyectos completados | **5+** |
+| ✅ Proyectos destacados | **7** |
 | 🧪 Tests automatizados escritos | **65+** |
-| 🛡️ Vulnerabilidades identificadas | **10+** |
-| 📚 Horas de formación | **800+** |
-| 🌐 Aplicaciones desplegadas | **4** |
+| 🛡️ OWASP SAMM Level 4 | **85/100** |
+| 🔌 Endpoints API de RobenGate | **102** |
+| 📄 Documentos técnicos | **159** |
+| 📚 Formación | **3,484 horas IPP + 800+ TripleTen** |
 
 </div>
 
@@ -41,30 +42,34 @@ Soy **Robenson Louissaint**, estudiante de **Ingeniería en Informática Menció
 
 ## 🎯 Proyectos Destacados
 
-### 1. Around the U.S. — Full Stack Application
+### 1. RobenGate Sentinel — Plataforma de seguridad
+- **Estado:** Producción
+- **Resultados:** OWASP SAMM Level 4 · 85/100 · 102 endpoints API · 159 documentos técnicos
+
+### 2. Educben Academy — Plataforma educativa
+- **Estado:** En desarrollo
+
+### 3. Techbering — Proyecto tecnológico
+- **Estado:** Completado
+
+### 4. Around The U.S. — Full Stack Application
 - **Tech:** React, Vite, Node.js, Express, MongoDB, JWT
 - **Demo:** [educben.mooo.com](https://www.educben.mooo.com/) | **GitHub:** [Repositorio](https://github.com/Robensonl/web_project_api_full)
 - **Descripción:** Plataforma de compartir fotos con autenticación JWT, CRUD completo, validaciones robustas y diseño responsivo.
 - **Logros:** Implementé sistema de autenticación seguro con tokens JWT y manejo centralizado de errores.
 
-### 2. News Explorer — Backend API RESTful
-- **Tech:** Node.js, Express, MongoDB, JWT, Jest, Helmet
-- **GitHub:** [Repositorio](https://github.com/Robensonl/news-explorer-backend)
-- **Descripción:** API segura para gestionar usuarios y artículos de noticias.
-- **Logros:** Escribí **65 tests automatizados** con Jest, logrando alta cobertura de código.
-
-### 3. News Explorer — Frontend React
+### 5. News Explorer — Aplicación y API REST
 - **Tech:** React, React Router, Tailwind CSS, Vite, News API
-- **Demo:** [news-explorer-frontend-six.vercel.app](https://news-explorer-frontend-six.vercel.app/) | **GitHub:** [Repositorio](https://github.com/Robensonl/news-explorer-frontend)
-- **Descripción:** Aplicación React para buscar y guardar artículos usando News API.
-- **Logros:** Implementé búsqueda en tiempo real y sistema de favoritos persistente.
+- **Demo:** [news-explorer-frontend-six.vercel.app](https://news-explorer-frontend-six.vercel.app/)
+- **GitHub:** [Frontend](https://github.com/Robensonl/news-explorer-frontend) · [API Backend](https://github.com/Robensonl/news-explorer-backend)
+- **Descripción:** Aplicación para buscar y guardar noticias conectada a una API segura; incluye **65 tests automatizados**.
 
-### 4. Cafetería Triple Peaks — Sitio Web Responsivo
+### 6. Cafetería Triple Peaks — Sitio Web Responsivo
 - **Tech:** HTML5, CSS3, Google Fonts, Responsive Design
 - **Demo:** [robensonl.github.io/web_project_coffeeshop](https://robensonl.github.io/web_project_coffeeshop/) | **GitHub:** [Repositorio](https://github.com/Robensonl/web_project_coffeeshop)
 - **Descripción:** Sitio web de cafetería con formulario de reserva y videos embebidos.
 
-### 5. Biblioteca Triple Peaks — Proyecto Web
+### 7. Biblioteca Triple Peaks — Proyecto Web
 - **Tech:** HTML5, CSS3, Flexbox, Responsive Design
 - **GitHub:** [Repositorio](https://github.com/Robensonl/web_project_library_es)
 - **Descripción:** Página web de biblioteca con HTML5 semántico y diseño moderno.
@@ -73,7 +78,7 @@ Soy **Robenson Louissaint**, estudiante de **Ingeniería en Informática Menció
 
 ## 💼 Experiencia
 
-### Desarrollador Full Stack Junior | Freelance
+### DevSecOps Engineer | Application Security · Freelance
 📅 *2024 - Presente*
 
 - Desarrollo de aplicaciones web personalizadas para clientes locales
@@ -82,7 +87,7 @@ Soy **Robenson Louissaint**, estudiante de **Ingeniería en Informática Menció
 - Mantenimiento y actualización de bases de datos MongoDB
 
 ### Proyectos Académicos y Bootcamp | TripleTen
-📅 *Marzo 2024 - Febrero 2025*
+📅 *Noviembre 2024 - Febrero 2026*
 
 - Completé **10+ proyectos prácticos** de desarrollo full-stack
 - Colaboré en revisiones de código con peers internacionales
@@ -126,11 +131,12 @@ Soy **Robenson Louissaint**, estudiante de **Ingeniería en Informática Menció
 
 ## 🏆 Certificaciones
 
-| 🎓 Certificación | 🏛️ Institución | 📅 Fecha | 🔗 Verificar |
-|:---|:---|:---|:---|
-| Software Engineering Program | TripleTen | 2025 | [Ver Certificado](#) |
-| Desarrollo Web Full Stack | TripleTen | 2025 | [Ver Certificado](#) |
-| Ingeniería Informática - Ciberseguridad | IPP | En curso | — |
+| 🎓 Credencial | 🏛️ Institución / origen | 📌 Estado |
+|:---|:---|:---|
+| Ingeniería en Informática — Ciberseguridad | IPP | Titulado con Distinción Máxima (2026) |
+| Software Engineering Program | TripleTen | Completado |
+| OWASP SAMM Level 4 — 85/100 | Auditoría RobenGate Sentinel | Evaluado |
+| CompTIA Security+ | CompTIA | En curso |
 
 ---
 
@@ -147,7 +153,7 @@ Soy **Robenson Louissaint**, estudiante de **Ingeniería en Informática Menció
     <td><b>Instituto Profesional Providencia (IPP)</b></td>
     <td>Ingeniería en Informática Mención Ciberseguridad</td>
     <td>HTML/CSS Avanzado · JavaScript · React · Back-End · Ciberseguridad</td>
-    <td>🔄 En curso</td>
+    <td>✅ Titulado con Distinción Máxima (2026)</td>
   </tr>
   <tr>
     <td><b>TripleTen</b></td>
@@ -166,7 +172,7 @@ Soy **Robenson Louissaint**, estudiante de **Ingeniería en Informática Menció
 npm install
 ```
 
-**Crea un archivo `.env.local` en la raíz:**
+**Crea `.env.local` a partir del ejemplo y configura el dominio público del sitio:**
 ```env
 NEXT_PUBLIC_SITE_URL=https://tu-dominio.com
 ```
@@ -198,7 +204,7 @@ src/
 
 **¿Buscas un desarrollador comprometido con la seguridad y la excelencia?**
 
-Estoy disponible para oportunidades de **desarrollo full-stack**, **roles de ciberseguridad**, y **proyectos freelance**.
+Estoy disponible para oportunidades de **DevSecOps**, **Application Security** y **desarrollo de software seguro**.
 
 <div align="center">
 
@@ -226,6 +232,6 @@ Estoy disponible para oportunidades de **desarrollo full-stack**, **roles de cib
 [![GitHub](https://img.shields.io/badge/GitHub-Robensonl-181717?style=for-the-badge&logo=github)](https://github.com/Robensonl/)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Robenson_Louissaint-0077B5?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/robensonlouissaint/)
 
-*Desarrollado con ❤️ por Robenson Louissaint — Junior Developer especializado en Ciberseguridad*
+*Desarrollado con ❤️ por Robenson Louissaint — DevSecOps Engineer | Application Security*
 
 </div>

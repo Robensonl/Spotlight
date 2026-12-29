@@ -32,6 +32,12 @@ export function TypewriterText({ text, speed = 38, interval = 60000, className =
   }
 
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setDisplayed(text)
+      setDone(true)
+      return
+    }
+
     // Play on mount
     start()
 

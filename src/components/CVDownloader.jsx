@@ -2,7 +2,7 @@
 
 import { useLanguage } from '@/context/LanguageContext'
 
-export function CVDownloader() {
+export function CVDownloader({ className = '' }) {
   const { language } = useLanguage()
 
   const cvFiles = {
@@ -18,9 +18,13 @@ export function CVDownloader() {
       label: 'Télécharger CV',
       filename: 'Robenson_Louissaint_CV_FR.pdf',
     },
+    ht: {
+      label: 'Telechaje CV (an anglè)',
+      filename: 'Robenson_Louissaint_CV_EN.pdf',
+    },
   }
 
-  const currentCV = cvFiles[language]
+  const currentCV = cvFiles[language] || cvFiles.es
 
   const handleDownload = () => {
     const link = document.createElement('a')
@@ -33,11 +37,12 @@ export function CVDownloader() {
 
   return (
     <button
+      type="button"
       onClick={handleDownload}
-      className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-teal-500 text-white font-medium text-sm hover:bg-teal-600 dark:bg-teal-600 dark:hover:bg-teal-700 transition"
+      className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#06B6D4] px-4 py-2 text-sm font-semibold text-[#0B0F14] transition hover:bg-[#0891B2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4] ${className}`}
     >
       <svg
-        className="w-4 h-4"
+        className="h-4 w-4 text-[#0B0F14]"
         fill="none"
         stroke="currentColor"
         viewBox="0 0 24 24"

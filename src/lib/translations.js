@@ -1,5 +1,5 @@
 
-// Spanish, English, French
+// Spanish, English, French, Haitian Creole
 
 export const translations = {
   es: {
@@ -12,35 +12,34 @@ export const translations = {
       uses: 'Herramientas',
       contact: 'Contacto',
     },
-    // Home hero
-    home: {
-      title: 'Ingeniero en Informática | Especialista en Desarrollo Seguro',
-      description: 'Soy Robenson Louissaint, desarrollador {Full-Stack} con especialización en {Ciberseguridad}. Mi enfoque combina la arquitectura robusta del Stack {MERN} con auditorías preventivas y análisis de vulnerabilidades. Formado en {TripleTen} y en el {IPP}, transformo desafíos técnicos en aplicaciones escalables, seguras y de alto rendimiento.',
-    },
     // About page
     about: {
       title: 'Soy Robenson Louissaint',
-      subtitle: 'Full-Stack Developer & Especialista en Ciberseguridad',
+      subtitle: 'Desarrollador Full Stack | Ciberseguridad',
       bio: [
-        'Me apasiona crear soluciones digitales donde la funcionalidad y la seguridad convergen. Actualmente, curso la Ingeniería en Informática (Mención Ciberseguridad) en el Instituto Profesional Providencia (IPP) y he consolidado mis capacidades técnicas a través del bootcamp de Software Engineering en TripleTen.',
+        'Soy graduado en Ingeniería Informática con mención en Ciberseguridad por el Instituto Profesional Providencia (IPP) y completé el Software Engineering Program de TripleTen. Mis proyectos combinan desarrollo web con prácticas de implementación orientadas a la seguridad.',
       ],
       sections: [
         {
           icon: '🛡️',
-          title: 'Desarrollo con Mentalidad "Security-First"',
-          text: 'Lo que me diferencia es mi enfoque integral: no solo construyo aplicaciones que funcionan, sino sistemas resilientes desde su arquitectura. Mi especialización en Ciberseguridad me permite identificar y mitigar vulnerabilidades comunes (OWASP) durante el proceso de desarrollo, garantizando la protección de datos y sistemas críticos.',
+          title: 'Desarrollo atento a la seguridad',
+          text: 'En mis proyectos he trabajado con autenticación, validación de solicitudes, control de acceso y pruebas automatizadas. Me interesa aplicar y comprobar estas prácticas en el software que construyo.',
         },
         {
           icon: '💻',
-          title: 'Stack Tecnológico & Metodologías',
-          text: 'Especializado en el Stack MERN (MongoDB, Express, React, Node.js), domino las herramientas modernas para el desarrollo frontend y backend. Trabajo bajo metodologías ágiles, priorizando la entrega de código limpio, escalable y, sobre todo, seguro.',
+          title: 'Desarrollo full stack',
+          text: 'Mis proyectos incluyen interfaces con React y servicios con Node.js y Express conectados a MongoDB. Continúo fortaleciendo estas habilidades mediante proyectos prácticos y formación estructurada.',
         },
         {
           icon: '🚀',
-          title: 'Mi Objetivo',
-          text: 'Mi meta es aportar valor estratégico a equipos que busquen excelencia técnica y un compromiso real con la seguridad informática. Estoy listo para enfrentar desafíos complejos donde el rendimiento y la integridad de los datos sean la prioridad.',
+          title: 'Mi enfoque',
+          text: 'Valoro el código mantenible, la documentación clara, el manejo cuidadoso de errores y las experiencias accesibles y adaptables.',
         },
       ],
+      aiPhilosophy: {
+        title: 'IA Responsable y Seguridad por Diseño (Human-in-the-Loop)',
+        text: 'Integro herramientas de Inteligencia Artificial en mi flujo de trabajo de ingeniería para acelerar el desarrollo, el análisis de logs y las pruebas, bajo un estricto control humano. Todo código asistido por IA es auditado manualmente contra vulnerabilidades OWASP, validado con pruebas automatizadas y libre de exposición de datos sensibles o secretos.',
+      },
       contactTitle: 'Conecta conmigo',
       github: 'Sígueme en GitHub',
       linkedin: 'Conecta en LinkedIn',
@@ -58,10 +57,10 @@ export const translations = {
       title: 'Mi Stack Tecnológico',
       intro: 'Aquí está el software, herramientas y tecnologías que utilizo para construir aplicaciones seguras y eficientes.',
       categories: {
-        frontend: 'Frontend',
-        backend: 'Backend',
-        tools: 'Herramientas',
-        security: 'Ciberseguridad',
+        software: 'Desarrollo de Software',
+        cybersecurity: 'Ciberseguridad — Herramientas y experiencia práctica',
+        devsecops: 'DevSecOps, Cloud e Infraestructura',
+        databases: 'Bases de datos',
       },
     },
     // Education page
@@ -72,7 +71,7 @@ export const translations = {
     // Projects page
     projects: {
       title: 'Proyectos',
-      intro: 'Proyectos destacados en los que he trabajado como desarrollador full-stack.',
+      intro: 'Cuatro casos de estudio en desarrollo Full Stack, ciberseguridad, DevSecOps y plataformas de noticias seguras.',
     },
   },
   en: {
@@ -85,35 +84,34 @@ export const translations = {
       uses: 'Tools',
       contact: 'Contact',
     },
-    // Home hero
-    home: {
-      title: 'Computer Engineer | Secure Development Specialist',
-      description: "I'm Robenson Louissaint, a {Full-Stack} developer specializing in {Cybersecurity}. My approach combines robust {MERN} Stack architecture with preventive audits and vulnerability analysis. Trained at {TripleTen} and {IPP}, I turn technical challenges into scalable, secure, high-performance applications.",
-    },
     // About page
     about: {
       title: "I'm Robenson Louissaint",
-      subtitle: 'Full-Stack Developer & Cybersecurity Specialist',
+      subtitle: 'Full-Stack Developer | Cybersecurity',
       bio: [
-        'I am passionate about creating digital solutions where functionality and security converge. Currently pursuing Computer Engineering (Cybersecurity Specialization) at Instituto Profesional Providencia (IPP), I have consolidated my technical skills through TripleTen\'s Software Engineering bootcamp.',
+        'I hold a Computer Engineering degree with a cybersecurity specialization from Instituto Profesional Providencia (IPP), and completed TripleTen\'s Software Engineering Program. My projects combine web development with security-minded implementation.',
       ],
       sections: [
         {
           icon: '🛡️',
-          title: '"Security-First" Development Mindset',
-          text: 'What sets me apart is my holistic approach: I don\'t just build applications that work, but resilient systems from the architecture up. My Cybersecurity specialization allows me to identify and mitigate common vulnerabilities (OWASP) during the development process, ensuring the protection of critical data and systems.',
+          title: 'Security-minded development',
+          text: 'My projects include authentication, request validation, access control, and automated tests. I am interested in applying and verifying these practices in the software I build.',
         },
         {
           icon: '💻',
-          title: 'Tech Stack & Methodologies',
-          text: 'Specialized in the MERN Stack (MongoDB, Express, React, Node.js), I master modern tools for frontend and backend development. I work under agile methodologies, prioritizing the delivery of clean, scalable, and above all, secure code.',
+          title: 'Full-stack project work',
+          text: 'My projects include React interfaces and Node.js/Express services backed by MongoDB. I continue to strengthen these skills through hands-on projects and structured learning.',
         },
         {
           icon: '🚀',
-          title: 'My Goal',
-          text: 'My goal is to bring strategic value to teams seeking technical excellence and a real commitment to information security. I am ready to face complex challenges where performance and data integrity are the priority.',
+          title: 'My Approach',
+          text: 'I value maintainable code, clear documentation, thoughtful error handling, and accessible, responsive user experiences.',
         },
       ],
+      aiPhilosophy: {
+        title: 'Responsible AI & Security by Design (Human-in-the-Loop)',
+        text: 'I integrate Artificial Intelligence into my engineering workflow to accelerate development, log analysis, and testing under strict human oversight. Every AI-assisted output is manually audited against OWASP vulnerabilities, verified with automated tests, and protected against sensitive data or secret leakage.',
+      },
       contactTitle: 'Connect with me',
       github: 'Follow me on GitHub',
       linkedin: 'Connect on LinkedIn',
@@ -131,10 +129,10 @@ export const translations = {
       title: 'My Tech Stack',
       intro: 'Here is the software, tools, and technologies I use to build secure and efficient applications.',
       categories: {
-        frontend: 'Frontend',
-        backend: 'Backend',
-        tools: 'Tools',
-        security: 'Cybersecurity',
+        software: 'Software Development',
+        cybersecurity: 'Cybersecurity — Practiced Tools & Expertise',
+        devsecops: 'DevSecOps, Cloud & Infrastructure',
+        databases: 'Databases',
       },
     },
     // Education page
@@ -145,7 +143,7 @@ export const translations = {
     // Projects page
     projects: {
       title: 'Projects',
-      intro: 'Featured projects I have worked on as a full-stack developer.',
+      intro: 'Four case studies spanning full-stack development, cybersecurity, DevSecOps and secure news platforms.',
     },
   },
   fr: {
@@ -158,35 +156,34 @@ export const translations = {
       uses: 'Outils',
       contact: 'Contact',
     },
-    // Home hero
-    home: {
-      title: 'Ingénieur Informatique | Spécialiste en Développement Sécurisé',
-      description: 'Je suis Robenson Louissaint, développeur {Full-Stack} spécialisé en {Cybersécurité}. Mon approche combine l\'architecture robuste du Stack {MERN} avec des audits préventifs et l\'analyse de vulnérabilités. Formé chez {TripleTen} et à l\'{IPP}, je transforme les défis techniques en applications évolutives, sécurisées et performantes.',
-    },
     // About page
     about: {
       title: 'Je suis Robenson Louissaint',
-      subtitle: 'Développeur Full-Stack & Spécialiste en Cybersécurité',
+      subtitle: 'Développeur Full Stack | Cybersécurité',
       bio: [
-        'Je suis passionné par la création de solutions numériques où fonctionnalité et sécurité convergent. Actuellement en Ingénierie Informatique (Spécialisation Cybersécurité) à l\'Instituto Profesional Providencia (IPP), j\'ai consolidé mes compétences techniques grâce au bootcamp Software Engineering de TripleTen.',
+        'Je suis diplômé en génie informatique, spécialisation cybersécurité, de l’Instituto Profesional Providencia (IPP), et j’ai terminé le programme Software Engineering de TripleTen. Mes projets associent le développement web à une approche attentive à la sécurité.',
       ],
       sections: [
         {
           icon: '🛡️',
-          title: 'Développement "Security-First"',
-          text: 'Ce qui me distingue, c\'est mon approche intégrale : je ne construis pas seulement des applications qui fonctionnent, mais des systèmes résilients dès l\'architecture. Ma spécialisation en Cybersécurité me permet d\'identifier et de mitiger les vulnérabilités courantes (OWASP) pendant le processus de développement, garantissant la protection des données et des systèmes critiques.',
+          title: 'Développement attentif à la sécurité',
+          text: 'Mes projets comprennent l’authentification, la validation des requêtes, le contrôle d’accès et des tests automatisés. Je souhaite appliquer et vérifier ces pratiques dans les logiciels que je crée.',
         },
         {
           icon: '💻',
-          title: 'Stack Technologique & Méthodologies',
-          text: 'Spécialisé dans le Stack MERN (MongoDB, Express, React, Node.js), je maîtrise les outils modernes pour le développement frontend et backend. Je travaille sous méthodologies agiles, priorisant la livraison de code propre, évolutif et surtout sécurisé.',
+          title: 'Projets full stack',
+          text: 'Mes projets comprennent des interfaces React et des services Node.js/Express avec MongoDB. Je continue à renforcer ces compétences par des projets pratiques et une formation structurée.',
         },
         {
           icon: '🚀',
-          title: 'Mon Objectif',
-          text: 'Mon objectif est d\'apporter une valeur stratégique aux équipes recherchant l\'excellence technique et un engagement réel envers la sécurité informatique. Je suis prêt à relever des défis complexes où la performance et l\'intégrité des données sont la priorité.',
+          title: 'Mon approche',
+          text: 'J’accorde de l’importance au code maintenable, à une documentation claire, à une gestion réfléchie des erreurs et à des expériences accessibles et adaptatives.',
         },
       ],
+      aiPhilosophy: {
+        title: 'IA Responsable et Sécurité dès la Conception (Human-in-the-Loop)',
+        text: 'J’intègre l’Intelligence Artificielle dans mon flux d’ingénierie pour accélérer le développement, l’analyse de journaux et les tests, sous un contrôle humain rigoureux. Chaque code assisté par l’IA est audité manuellement selon les normes OWASP, validé par des tests automatisés et garanti sans fuite de données sensibles.',
+      },
       contactTitle: 'Connectez-vous avec moi',
       github: 'Me suivre sur GitHub',
       linkedin: 'Se connecter sur LinkedIn',
@@ -204,10 +201,10 @@ export const translations = {
       title: 'Ma Pile Technologique',
       intro: 'Voici les logiciels, outils et technologies que j\'utilise pour construire des applications sûres et efficaces.',
       categories: {
-        frontend: 'Frontend',
-        backend: 'Backend',
-        tools: 'Outils',
-        security: 'Cybersécurité',
+        software: 'Développement logiciel',
+        cybersecurity: 'Cybersécurité — Outils pratiqués & Expertise',
+        devsecops: 'DevSecOps, Cloud & Infrastructure',
+        databases: 'Bases de données',
       },
     },
     // Education page
@@ -218,7 +215,59 @@ export const translations = {
     // Projects page
     projects: {
       title: 'Projets',
-      intro: 'Projets remarquables sur lesquels j\'ai travaillé en tant que développeur full-stack.',
+      intro: 'Quatre études de cas en développement Full Stack, cybersécurité, DevSecOps et plateformes d’actualités sécurisées.',
+    },
+  },
+  ht: {
+    nav: {
+      about: 'Sou mwen',
+      education: 'Fòmasyon',
+      articles: 'Atik',
+      projects: 'Pwojè',
+      uses: 'Zouti',
+      contact: 'Kontak',
+    },
+    about: {
+      title: 'Mwen se Robenson Louissaint',
+      subtitle: 'Devlopè Full Stack | Sibèsekirite',
+      bio: ['Mwen gradye nan enfòmatik ak espesyalizasyon nan sibèsekirite nan Instituto Profesional Providencia (IPP), epi mwen fini pwogram Software Engineering TripleTen lan. Pwojè mwen yo konbine devlopman web ak yon apwòch ki pran sekirite an konsiderasyon.'],
+      sections: [
+        { icon: '🛡️', title: 'Devlopman ki pran sekirite oserye', text: 'Pwojè mwen yo gen otantifikasyon, validasyon demann, kontwòl aksè ak tès otomatik. Mwen enterese aplike epi verifye pratik sa yo nan lojisyèl mwen konstwi.' },
+        { icon: '💻', title: 'Pwojè full stack', text: 'Pwojè mwen yo gen entèfas React ak sèvis Node.js/Express ki sèvi ak MongoDB. Mwen kontinye amelyore konpetans sa yo ak pwojè pratik ak fòmasyon.' },
+        { icon: '🚀', title: 'Apwòch mwen', text: 'Mwen bay enpòtans ak kòd ki fasil pou kenbe, dokimantasyon klè, jesyon erè ak eksperyans ki aksesib epi adapte ak ekran.' },
+      ],
+      aiPhilosophy: {
+        title: 'IA Responsab ak Sekirite depi nan Konsepsyon (Human-in-the-Loop)',
+        text: 'Mwen entegre Entèlijans Atifisyèl nan travay jeni mwen pou akselere devlopman, analiz jounal ak tès, anba yon kontwòl imen strik. Chak kòd IA ede ekri pase nan odite sekirite OWASP manyèl, valide ak tès otomatize, epi pwoteje kont nenpòt fuit done sansib.',
+      },
+      contactTitle: 'Ann konekte',
+      github: 'Swiv mwen sou GitHub',
+      linkedin: 'Konekte sou LinkedIn',
+      twitter: 'Swiv mwen sou X',
+      email: 'Voye yon imèl',
+    },
+    articles: {
+      title: 'Atik ak Resous',
+      intro: 'Mwen pataje konesans mwen sou devlopman lojisyèl an sekirite ak sibèsekirite.',
+      readMore: 'Li atik la',
+    },
+    uses: {
+      title: 'Zouti ak Teknoloji mwen',
+      intro: 'Men lojisyèl, zouti ak teknoloji mwen itilize pou konstwi aplikasyon ki an sekirite epi efikas.',
+      categories: {
+        software: 'Devlopman Lojisyèl',
+        cybersecurity: 'Sibèsekirite — Zouti ak Ekseptyiz Pratike',
+        devsecops: 'DevSecOps, Cloud ak Enfrastrikti',
+        databases: 'Baz Done',
+      },
+    },
+    education: {
+      title: 'Edikasyon ak Fòmasyon',
+      intro: 'Fòmasyon akademik ak pwofesyonèl mwen nan Jeni Enfòmatik ak Sibèsekirite.',
+    },
+    projects: {
+      title: 'Pwojè',
+      intro: 'Kat etid ka sou devlopman Full Stack, sibèsekirite, DevSecOps ak platfòm nouvèl ki an sekirite.',
     },
   },
 }

@@ -8,7 +8,6 @@ import { Container } from '@/components/Container'
 import {
   GitHubIcon,
   LinkedInIcon,
-  XIcon,
 } from '@/components/SocialIcons'
 import portraitImage from '@/images/avatar.jpg'
 import { translations } from '@/lib/translations'
@@ -97,7 +96,7 @@ function HighlightedParagraph({ text, index }) {
     >
       {parts.map((part, i) =>
         highlights.some(h => h.toLowerCase() === part.toLowerCase()) ? (
-          <span key={i} className="font-semibold text-teal-700 dark:text-teal-300">
+          <span key={i} className="font-semibold text-[#22D3EE]">
             {part}
           </span>
         ) : (
@@ -119,12 +118,12 @@ export default function About() {
       <div className="grid grid-cols-1 gap-y-16 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-y-12">
         <div className="lg:pl-20">
           <div className="group mx-auto max-w-xs cursor-pointer px-2.5 lg:max-w-none">
-            <div className="avatar-circle mx-auto w-64 h-64 lg:w-80 lg:h-80 rounded-full">
+            <div className="avatar-circle mx-auto h-64 w-64 rounded-full border-2 border-[#06B6D4] ring-4 ring-[#06B6D4]/15 shadow-lg shadow-[#06B6D4]/10 lg:h-80 lg:w-80">
               <Image
                 src={portraitImage}
                 alt="Robenson Louissaint"
                 sizes="(min-width: 1024px) 20rem, 16rem"
-                className="h-full w-full rounded-full bg-zinc-100 object-cover shadow-xl transition-all duration-500 ease-out group-hover:scale-105 group-hover:shadow-2xl group-hover:shadow-teal-500/20 dark:bg-zinc-800 dark:group-hover:shadow-teal-400/20"
+                className="h-full w-full rounded-full bg-zinc-100 object-cover object-top transition-all duration-500 ease-out group-hover:scale-105 dark:bg-zinc-800"
               />
             </div>
           </div>
@@ -137,7 +136,7 @@ export default function About() {
             <AnimatedSubtitle text={t.about.subtitle} interval={30000} delay={1200} />
           )}
           <div className="mt-3 h-1 w-20 rounded-full bg-gradient-to-r from-teal-500 via-cyan-500 to-sky-500 animate-fade-in-up" style={{ animationDelay: '150ms' }} />
-          <div className="mt-8 space-y-6 text-base text-zinc-600 dark:text-zinc-400">
+          <div className="mt-8 max-w-3xl space-y-6 text-base leading-relaxed text-[#CBD5E1]">
             {t.about.bio.map((paragraph, index) => (
               <HighlightedParagraph key={index} text={paragraph} index={index} />
             ))}
@@ -154,24 +153,35 @@ export default function About() {
                     <span className="text-xl">{section.icon}</span>
                     {section.title}
                   </h3>
-                  <div className="mt-2 text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+                  <div className="mt-2 max-w-3xl text-base leading-relaxed text-[#CBD5E1]">
                     <HighlightedParagraph text={section.text} index={t.about.bio.length + index} />
                   </div>
                 </div>
               ))}
             </div>
           )}
+          <article
+            aria-labelledby="ai-philosophy-title"
+            className="mt-10 rounded-2xl border border-[#1E293B] border-l-4 border-l-[#06B6D4] bg-[#131922] p-6 sm:p-7"
+          >
+            <h2
+              id="ai-philosophy-title"
+              className="text-lg font-semibold leading-7 text-[#F8FAFC] sm:text-xl"
+            >
+              {t.about.aiPhilosophy.title}
+            </h2>
+            <p className="mt-3 text-base leading-7 text-[#CBD5E1]">
+              {t.about.aiPhilosophy.text}
+            </p>
+          </article>
         </div>
         <div className="lg:pl-20">
           <ul role="list" className="animate-fade-in-up" style={{ animationDelay: '600ms' }}>
             <SocialLink href="https://github.com/Robensonl" icon={GitHubIcon}>
               {t.about.github}
             </SocialLink>
-            <SocialLink href="https://www.linkedin.com/in/robensonlouissaint/" icon={LinkedInIcon} className="mt-4">
+            <SocialLink href="https://www.linkedin.com/in/robenson-louissaint/" icon={LinkedInIcon} className="mt-4">
               {t.about.linkedin}
-            </SocialLink>
-            <SocialLink href="https://x.com/robenson_dev" icon={XIcon} className="mt-4">
-              {t.about.twitter}
             </SocialLink>
             <SocialLink
               href="mailto:robenson.louissaint.dev@gmail.com"

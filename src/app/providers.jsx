@@ -47,7 +47,7 @@ export function Providers({ children }) {
 
   return (
     <AppContext.Provider value={{ previousPathname }}>
-      <ThemeProvider attribute="class" disableTransitionOnChange>
+      <ThemeProvider attribute="class" forcedTheme="dark" disableTransitionOnChange>
         <LanguageProvider>
           <ThemeWatcher />
           {children}

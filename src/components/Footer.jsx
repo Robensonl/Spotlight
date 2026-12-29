@@ -11,6 +11,7 @@ const footerTranslations = {
   es: { rights: 'Todos los derechos reservados.' },
   en: { rights: 'All rights reserved.' },
   fr: { rights: 'Tous droits réservés.' },
+  ht: { rights: 'Tout dwa rezève.' },
 }
 
 function NavLink({ href, children }) {
@@ -27,7 +28,7 @@ function NavLink({ href, children }) {
 export function Footer() {
   const { language } = useLanguage()
   const t = translations[language]
-  const ft = footerTranslations[language]
+  const ft = footerTranslations[language] || footerTranslations.es
 
   return (
     <footer className="mt-32 flex-none">

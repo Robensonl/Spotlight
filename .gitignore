@@ -25,7 +25,8 @@ yarn-debug.log*
 yarn-error.log*
 
 # local env files
-.env*.local
+.env*
+!.env.example
 
 # vercel
 .vercel
@@ -37,16 +38,13 @@ next-env.d.ts
 # VS Code
 .vscode/
 
-# documentation and env files
+# documentation files
 RESUMEN_FINAL.txt
 ACTUALIZACION_CAMBIOS.md
 GUIA_RAPIDA.md
 PORFOLIO_ACTUALIZADO.md
 PERSONALIZACION_TAREAS.md
 CHANGELOG.md
-.env
-.env.example
-.env.local
 
 # PowerShell scripts with local paths
 *.ps1

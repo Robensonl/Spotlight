@@ -22,7 +22,7 @@ export function DropdownButton({ children, className, outline = false }) {
         'inline-flex items-center gap-2 px-3 py-2 text-sm font-medium transition',
         outline
           ? 'bg-white text-zinc-900 hover:bg-zinc-50 border border-zinc-300 dark:bg-zinc-800 dark:text-zinc-100 dark:border-zinc-600 dark:hover:bg-zinc-700'
-          : 'bg-teal-500 text-white hover:bg-teal-600 dark:bg-teal-600 dark:hover:bg-teal-700',
+          : 'border border-[#1E293B] bg-[#131922] text-[#F8FAFC] hover:border-[#06B6D4] hover:bg-[#06B6D4]/10 hover:text-[#22D3EE]',
         'rounded-md',
         className,
       )}
@@ -52,8 +52,8 @@ export function DropdownMenu({ children, className }) {
 export function DropdownItem({ children, href, onClick, className }) {
   const baseClass = clsx(
     'block w-full px-4 py-2 text-left text-sm',
-    'text-zinc-700 dark:text-zinc-300',
-    'hover:bg-zinc-100 dark:hover:bg-zinc-700',
+    'text-[#CBD5E1]',
+    'hover:bg-[#06B6D4]/15 hover:text-[#22D3EE]',
     'transition cursor-pointer',
     className,
   )

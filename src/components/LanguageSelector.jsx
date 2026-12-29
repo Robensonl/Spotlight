@@ -15,6 +15,7 @@ export function LanguageSelector() {
     { code: 'es', label: 'Español' },
     { code: 'en', label: 'English' },
     { code: 'fr', label: 'Français' },
+    { code: 'ht', label: 'Kreyòl Ayisyen' },
   ]
 
   const currentLabel = languages.find((lang) => lang.code === language)?.label || 'Language'
@@ -44,7 +45,7 @@ export function LanguageSelector() {
             onClick={() => setLanguage(lang.code)}
             className={
               language === lang.code
-                ? 'bg-teal-100 text-teal-900 dark:bg-teal-900 dark:text-teal-100 font-semibold'
+                ? 'bg-[#06B6D4]/15 text-[#22D3EE] font-medium'
                 : ''
             }
           >

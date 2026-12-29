@@ -1,514 +1,134 @@
-﻿'use client'
+'use client'
 
-import Link from 'next/link'
+import { Container } from '@/components/Container'
 import { useLanguage } from '@/context/LanguageContext'
 import { translations } from '@/lib/translations'
-import { Container } from '@/components/Container'
 
-/* ─── Level config ──────────────────────────────────────── */
-const LEVEL = {
-  expert: {
-    badge: 'bg-teal-400/25 text-teal-200 ring-1 ring-inset ring-teal-300/50',
-    bar: 'bg-gradient-to-r from-teal-300 to-teal-400',
-    barGlow: 'bar-teal-glow',
-    label: { es: 'Experto', en: 'Expert', fr: 'Expert' },
+const categories = {
+  software: {
+    icon: '</>',
+    items: ['JavaScript (ES6+)', 'Java', 'Python', 'HTML5', 'CSS3', 'React', 'Vite', 'Node.js', 'Express.js'],
   },
-  advanced: {
-    badge: 'bg-teal-500/20 text-teal-300 ring-1 ring-inset ring-teal-400/40',
-    bar: 'bg-gradient-to-r from-teal-400 to-cyan-400',
-    barGlow: 'bar-teal-glow',
-    label: { es: 'Avanzado', en: 'Advanced', fr: 'Avancé' },
+  cybersecurity: {
+    icon: '⌁',
+    items: ['Nmap', 'Kali Linux', 'Burp Suite', 'Wireshark', 'OWASP ZAP', 'Metasploit', 'SQLmap', 'Nikto', 'THC Hydra', 'Postman'],
   },
-  intermediate: {
-    badge: 'bg-teal-600/20 text-teal-400 ring-1 ring-inset ring-teal-500/35',
-    bar: 'bg-gradient-to-r from-teal-500 to-teal-600',
-    barGlow: 'bar-teal-glow',
-    label: { es: 'Intermedio', en: 'Intermediate', fr: 'Intermédiaire' },
+  devsecops: {
+    icon: '◫',
+    items: ['Docker', 'Nginx', 'Google Cloud', 'Git'],
   },
-  basic: {
-    badge: 'bg-zinc-700/40 text-zinc-400 ring-1 ring-inset ring-zinc-500/30',
-    bar: 'bg-gradient-to-r from-zinc-500 to-zinc-600',
-    barGlow: '',
-    label: { es: 'Básico', en: 'Basic', fr: 'Basique' },
+  databases: {
+    icon: '≋',
+    items: ['MongoDB', 'Mongoose', 'MySQL', 'PostgreSQL'],
   },
 }
 
-/* ─── Category config ───────────────────────────────────── */
-const CAT = {
-  frontend: {
-    icon: '✨',
-    accentStrip: 'bg-gradient-to-r from-teal-500 via-teal-400 to-cyan-400',
-    cornerGlow: 'bg-teal-500',
-    iconRing: 'ring-teal-500/40',
-    dot: 'bg-teal-400',
-    footerBorder: 'border-teal-500/15',
-    statBg: 'bg-gradient-to-br from-teal-600/20 to-teal-500/8 ring-1 ring-inset ring-teal-500/20',
-    statText: 'text-teal-300',
-    divider: 'from-teal-500/60',
-    glow: 'glow-teal',
-    headingText: 'text-teal-400',
-    countBadge: 'bg-teal-500/20 text-teal-300 ring-1 ring-inset ring-teal-400/30',
+const categoryCopy = {
+  en: {
+    software: { title: 'Software Development', summary: 'Core languages and frameworks for building practical full-stack applications.' },
+    cybersecurity: {
+      title: 'Cybersecurity — Practiced Tools & Expertise',
+      summary: 'Network reconnaissance, web and REST API penetration testing, authentication and authorization analysis, Wireshark traffic analysis, OWASP ZAP dynamic testing, backend security auditing and mobile application security testing.',
+    },
+    devsecops: {
+      title: 'DevSecOps, Cloud & Infrastructure',
+      summary: 'Current focus: REST API hardening, JWT and bcrypt, OWASP-aligned secure development, CI/CD security and Cloud Security.',
+    },
+    databases: { title: 'Databases', summary: 'Document and relational data models for web applications and backend services.' },
   },
-  backend: {
-    icon: '⚙️',
-    accentStrip: 'bg-gradient-to-r from-teal-500 via-teal-400 to-cyan-400',
-    cornerGlow: 'bg-teal-500',
-    iconRing: 'ring-teal-500/40',
-    dot: 'bg-teal-400',
-    footerBorder: 'border-teal-500/15',
-    statBg: 'bg-gradient-to-br from-teal-600/20 to-teal-500/8 ring-1 ring-inset ring-teal-500/20',
-    statText: 'text-teal-300',
-    divider: 'from-teal-500/60',
-    glow: 'glow-teal',
-    headingText: 'text-teal-400',
-    countBadge: 'bg-teal-500/20 text-teal-300 ring-1 ring-inset ring-teal-400/30',
+  es: {
+    software: { title: 'Desarrollo de Software', summary: 'Lenguajes y frameworks principales para crear aplicaciones full stack prácticas.' },
+    cybersecurity: {
+      title: 'Ciberseguridad — Herramientas y experiencia práctica',
+      summary: 'Reconocimiento de red, pruebas de intrusión web y API REST, análisis de autenticación y autorización, análisis de tráfico con Wireshark, pruebas dinámicas con OWASP ZAP, auditoría backend y seguridad de aplicaciones móviles.',
+    },
+    devsecops: {
+      title: 'DevSecOps, Cloud e Infraestructura',
+      summary: 'Foco actual: endurecimiento de API REST, JWT y bcrypt, desarrollo seguro según OWASP, seguridad CI/CD y seguridad en la nube.',
+    },
+    databases: { title: 'Bases de datos', summary: 'Modelos de datos documentales y relacionales para aplicaciones web y servicios backend.' },
   },
-  security: {
-    icon: '🔐',
-    accentStrip: 'bg-gradient-to-r from-teal-500 via-teal-400 to-cyan-400',
-    cornerGlow: 'bg-teal-500',
-    iconRing: 'ring-teal-500/40',
-    dot: 'bg-teal-400',
-    footerBorder: 'border-teal-500/15',
-    statBg: 'bg-gradient-to-br from-teal-600/20 to-teal-500/8 ring-1 ring-inset ring-teal-500/20',
-    statText: 'text-teal-300',
-    divider: 'from-teal-500/60',
-    glow: 'glow-teal',
-    headingText: 'text-teal-400',
-    countBadge: 'bg-teal-500/20 text-teal-300 ring-1 ring-inset ring-teal-400/30',
+  fr: {
+    software: { title: 'Développement logiciel', summary: 'Langages et frameworks essentiels pour créer des applications Full Stack pratiques.' },
+    cybersecurity: {
+      title: 'Cybersécurité — Outils pratiqués & Expertise',
+      summary: 'Reconnaissance réseau, tests d’intrusion Web et API REST, analyse de l’authentification et des autorisations, analyse du trafic Wireshark, tests dynamiques OWASP ZAP, audit backend et sécurité des applications mobiles.',
+    },
+    devsecops: {
+      title: 'DevSecOps, Cloud & Infrastructure',
+      summary: 'Focal actuel : durcissement d’API REST, JWT et bcrypt, développement sécurisé OWASP, sécurité CI/CD et sécurité cloud.',
+    },
+    databases: { title: 'Bases de données', summary: 'Modèles de données documentaires et relationnels pour les applications web et les services backend.' },
   },
-  tools: {
-    icon: '🛠️',
-    accentStrip: 'bg-gradient-to-r from-teal-500 via-teal-400 to-cyan-400',
-    cornerGlow: 'bg-teal-500',
-    iconRing: 'ring-teal-500/40',
-    dot: 'bg-teal-400',
-    footerBorder: 'border-teal-500/15',
-    statBg: 'bg-gradient-to-br from-teal-600/20 to-teal-500/8 ring-1 ring-inset ring-teal-500/20',
-    statText: 'text-teal-300',
-    divider: 'from-teal-500/60',
-    glow: 'glow-teal',
-    headingText: 'text-teal-400',
-    countBadge: 'bg-teal-500/20 text-teal-300 ring-1 ring-inset ring-teal-400/30',
+  ht: {
+    software: { title: 'Devlopman Lojisyèl', summary: 'Langaj ak framework prensipal pou konstwi aplikasyon full stack pratik.' },
+    cybersecurity: {
+      title: 'Sibèsekirite — Zouti ak Ekseptyiz Pratike',
+      summary: 'Rekonesans rezo, tès entrizyon Web ak API REST, analiz otantifikasyon ak otorizasyon, analiz trafik Wireshark, tès dinamik OWASP ZAP, odit backend ak sekirite aplikasyon mobil.',
+    },
+    devsecops: {
+      title: 'DevSecOps, Cloud ak Enfrastrikti',
+      summary: 'Fokis aktyèl: fè API REST pi solid, JWT ak bcrypt, devlopman an sekirite OWASP, sekirite CI/CD ak sekirite cloud.',
+    },
+    databases: { title: 'Baz Done', summary: 'Modèl done dokiman ak relasyon pou aplikasyon web ak sèvis backend.' },
   },
 }
 
-/* ─── Tools data ─────────────────────────────────────────── */
-const ALL_TOOLS = [
-  // ── Frontend ──────────────────────────────────────────────
-  {
-    title: 'React',
-    icon: '⚛️',
-    iconBg: 'bg-cyan-400/10',
-    proficiency: 60,
-    projects: 4,
-    level: 'intermediate',
-    category: 'frontend',
-    docs: 'https://react.dev',
-    desc: {
-      es: 'Interfaces con hooks, Context API y gestión de estado eficiente. Usado en Around The U.S. y News Explorer.',
-      en: 'Interfaces with hooks, Context API and efficient state management. Used in Around The U.S. and News Explorer.',
-      fr: 'Interfaces avec hooks, Context API et gestion d\'état efficace. Utilisé dans Around The U.S. et News Explorer.',
-    },
-  },
-  {
-    title: 'Next.js',
-    icon: '▲',
-    iconBg: 'bg-zinc-200/80 dark:bg-zinc-700/50',
-    proficiency: 45,
-    projects: 2,
-    level: 'intermediate',
-    category: 'frontend',
-    docs: 'https://nextjs.org/docs',
-    desc: {
-      es: 'Apps full-stack con App Router, Server Components, rutas de API y optimización de rendimiento.',
-      en: 'Full-stack apps with App Router, Server Components, API routes and performance optimization.',
-      fr: 'Apps full-stack avec App Router, Server Components, routes API et optimisation des performances.',
-    },
-  },
-  {
-    title: 'Tailwind CSS',
-    icon: '🎨',
-    iconBg: 'bg-sky-400/10',
-    proficiency: 50,
-    projects: 5,
-    level: 'intermediate',
-    category: 'frontend',
-    docs: 'https://tailwindcss.com/docs',
-    desc: {
-      es: 'Diseño responsivo utility-first, modo dark/light, animaciones CSS y sistema de diseño coherente.',
-      en: 'Utility-first responsive design, dark/light mode, CSS animations and coherent design system.',
-      fr: 'Design responsif utility-first, mode dark/light, animations CSS et système de design cohérent.',
-    },
-  },
-  // ── Backend ───────────────────────────────────────────────
-  {
-    title: 'Node.js',
-    icon: '🟢',
-    iconBg: 'bg-green-400/10',
-    proficiency: 65,
-    projects: 4,
-    level: 'intermediate',
-    category: 'backend',
-    docs: 'https://nodejs.org/docs',
-    desc: {
-      es: 'Servidor asíncrono y APIs REST con gestión de módulos npm y middleware personalizado.',
-      en: 'Async server and REST APIs with npm module management and custom middleware.',
-      fr: 'Serveur asynchrone et APIs REST avec gestion modules npm et middleware personnalisé.',
-    },
-  },
-  {
-    title: 'Express',
-    icon: '⚡',
-    iconBg: 'bg-zinc-200/80 dark:bg-zinc-700/50',
-    proficiency: 65,
-    projects: 2,
-    level: 'intermediate',
-    category: 'backend',
-    docs: 'https://expressjs.com',
-    desc: {
-      es: 'APIs RESTful con autenticación JWT, validaciones Joi/Celebrate y manejo centralizado de errores.',
-      en: 'RESTful APIs with JWT auth, Joi/Celebrate validations and centralized error handling.',
-      fr: 'APIs RESTful avec auth JWT, validations Joi/Celebrate et gestion centralisée des erreurs.',
-    },
-  },
-  {
-    title: 'MongoDB',
-    icon: '🍃',
-    iconBg: 'bg-green-400/10',
-    proficiency: 70,
-    projects: 3,
-    level: 'intermediate',
-    category: 'backend',
-    docs: 'https://www.mongodb.com/docs',
-    desc: {
-      es: 'Modelos Mongoose, consultas de agregación, relaciones de documentos y conexión segura.',
-      en: 'Mongoose models, aggregation queries, document relationships and secure connection.',
-      fr: 'Modèles Mongoose, requêtes d\'agrégation, relations de documents et connexion sécurisée.',
-    },
-  },
-  {
-    title: 'PostgreSQL',
-    icon: '🐘',
-    iconBg: 'bg-blue-400/10',
-    proficiency: 55,
-    projects: 2,
-    level: 'intermediate',
-    category: 'backend',
-    docs: 'https://www.postgresql.org/docs',
-    desc: {
-      es: 'Modelado relacional, JOINs complejos, índices, transacciones y procedimientos almacenados.',
-      en: 'Relational modeling, complex JOINs, indexes, transactions and stored procedures.',
-      fr: 'Modélisation relationnelle, JOINs complexes, index, transactions et procédures stockées.',
-    },
-  },
-  {
-    title: 'Python',
-    icon: '🐍',
-    iconBg: 'bg-yellow-400/10',
-    proficiency: 55,
-    projects: 1,
-    level: 'basic',
-    category: 'backend',
-    docs: 'https://docs.python.org/3/',
-    desc: {
-      es: 'Scripting, automatización y fundamentos de desarrollo backend con Flask y manejo de datos.',
-      en: 'Scripting, automation and backend development fundamentals with Flask and data handling.',
-      fr: 'Scripting, automatisation et fondamentaux du développement backend avec Flask et gestion de données.',
-    },
-  },
-  // ── Security ──────────────────────────────────────────────
-  {
-    title: 'OWASP Top 10',
-    icon: '🔐',
-    iconBg: 'bg-red-400/10',
-    proficiency: 65,
-    projects: 3,
-    level: 'intermediate',
-    category: 'security',
-    docs: 'https://owasp.org/www-project-top-ten/',
-    desc: {
-      es: 'Los 10 riesgos críticos aplicados en cada proyecto: XSS, SQLi, IDOR, CSRF y broken auth.',
-      en: 'The 10 critical risks applied in every project: XSS, SQLi, IDOR, CSRF and broken auth.',
-      fr: 'Les 10 risques critiques appliqués dans chaque projet: XSS, SQLi, IDOR, CSRF et broken auth.',
-    },
-  },
-  {
-    title: 'Burp Suite',
-    icon: '🛡️',
-    iconBg: 'bg-orange-400/10',
-    proficiency: 45,
-    projects: 2,
-    level: 'basic',
-    category: 'security',
-    docs: 'https://portswigger.net/burp/documentation',
-    desc: {
-      es: 'Interceptación de tráfico HTTP/S, análisis de peticiones y pruebas de penetración en aplicaciones web.',
-      en: 'HTTP/S traffic interception, request analysis and penetration testing on web applications.',
-      fr: 'Interception du trafic HTTP/S, analyse des requêtes et tests de pénétration d\'applications web.',
-    },
-  },
-  {
-    title: 'Snyk',
-    icon: '🔍',
-    iconBg: 'bg-violet-400/10',
-    proficiency: 55,
-    projects: 2,
-    level: 'basic',
-    category: 'security',
-    docs: 'https://docs.snyk.io',
-    desc: {
-      es: 'Escaneo de dependencias npm y código para detectar y remediar vulnerabilidades CVE conocidas.',
-      en: 'npm dependency and code scanning to detect and remediate known CVE vulnerabilities.',
-      fr: 'Analyse des dépendances npm et du code pour détecter et remédier les vulnérabilités CVE connues.',
-    },
-  },
-  // ── Tools ─────────────────────────────────────────────────
-  {
-    title: 'VS Code',
-    icon: '💻',
-    iconBg: 'bg-blue-400/10',
-    proficiency: 85,
-    projects: 10,
-    level: 'advanced',
-    category: 'tools',
-    docs: 'https://code.visualstudio.com/docs',
-    desc: {
-      es: 'Editor principal con extensiones clave, atajos avanzados, depuración integrada y workspace configurado.',
-      en: 'Main editor with key extensions, advanced shortcuts, integrated debugging and configured workspace.',
-      fr: 'Éditeur principal avec extensions clés, raccourcis avancés, débogage intégré et workspace configuré.',
-    },
-  },
-  {
-    title: 'Git',
-    icon: '📦',
-    iconBg: 'bg-orange-400/10',
-    proficiency: 85,
-    projects: 10,
-    level: 'advanced',
-    category: 'tools',
-    docs: 'https://git-scm.com/doc',
-    desc: {
-      es: 'Control de versiones con ramas, merge, rebase, stash, pull requests y flujo de trabajo GitFlow.',
-      en: 'Version control with branches, merge, rebase, stash, pull requests and GitFlow workflow.',
-      fr: 'Contrôle de version avec branches, merge, rebase, stash, pull requests et flux de travail GitFlow.',
-    },
-  },
-  {
-    title: 'Docker',
-    icon: '🐳',
-    iconBg: 'bg-sky-400/10',
-    proficiency: 55,
-    projects: 1,
-    level: 'basic',
-    category: 'tools',
-    docs: 'https://docs.docker.com',
-    desc: {
-      es: 'Containerización de apps Node.js con docker-compose para entornos de desarrollo reproducibles.',
-      en: 'Node.js app containerization with docker-compose for reproducible development environments.',
-      fr: 'Conteneurisation d\'apps Node.js avec docker-compose pour des environnements reproductibles.',
-    },
-  },
-  {
-    title: 'Postman',
-    icon: '📬',
-    iconBg: 'bg-orange-400/10',
-    proficiency: 85,
-    projects: 5,
-    level: 'advanced',
-    category: 'tools',
-    docs: 'https://learning.postman.com',
-    desc: {
-      es: 'Testing y documentación de APIs REST con colecciones organizadas, variables de entorno y automatización.',
-      en: 'REST API testing and documentation with organized collections, environment variables and automation.',
-      fr: 'Test et documentation REST API avec collections organisées, variables d\'environnement et automatisation.',
-    },
-  },
-]
-
-const CATEGORIES = ['frontend', 'backend', 'security', 'tools']
-
-/* ─── Stat box ─────────────────────────────────────────── */
-function StatBox({ cat, count, label }) {
-  const c = CAT[cat]
-  return (
-    <div className={`group relative flex flex-col items-center justify-center overflow-hidden rounded-2xl px-3 py-7 transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-xl ${c.statBg}`}>
-      {/* Corner glow */}
-      <div className={`pointer-events-none absolute -right-4 -top-4 h-16 w-16 rounded-full opacity-20 blur-xl ${c.cornerGlow}`} />
-      <span className="mb-2 text-3xl leading-none transition-transform duration-300 group-hover:scale-110 group-hover:-translate-y-0.5">
-        {c.icon}
-      </span>
-      <span className={`text-4xl font-black tabular-nums leading-none ${c.statText}`}>{count}</span>
-      <span className={`mt-2 text-center text-xs font-semibold ${c.statText} opacity-75`}>{label}</span>
-    </div>
-  )
-}
-
-/* ─── Tool card ────────────────────────────────────────── */
-function ToolCard({ tool, language, barIndex = 0, cardIndex = 0 }) {
-  const lv = LEVEL[tool.level]
-  const catCfg = CAT[tool.category]
-
-  const projLabel =
-    language === 'es'
-      ? `${tool.projects} ${tool.projects === 1 ? 'proyecto' : 'proyectos'}`
-      : language === 'fr'
-      ? `${tool.projects} ${tool.projects === 1 ? 'projet' : 'projets'}`
-      : `${tool.projects} ${tool.projects === 1 ? 'project' : 'projects'}`
-
-  const docsLabel = language === 'es' ? 'Documentación' : language === 'fr' ? 'Documentation' : 'Docs'
-
-  return (
-    <div
-      className={`card-shine ${catCfg.glow} animate-fade-in-up group relative flex flex-col overflow-hidden rounded-2xl border border-zinc-800/80 bg-zinc-900 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-2xl`}
-      style={{ animationDelay: `${cardIndex * 0.1}s` }}
-    >
-      {/* Full-width gradient top strip */}
-      <div className={`h-0.5 w-full ${catCfg.accentStrip}`} />
-
-      {/* Subtle corner ambient glow */}
-      <div className={`pointer-events-none absolute right-0 top-0 h-28 w-28 rounded-bl-full opacity-8 blur-2xl ${catCfg.cornerGlow}`} />
-
-      {/* Card body */}
-      <div className="flex flex-1 flex-col px-5 pt-5">
-        {/* Header: icon + title + badge */}
-        <div className="mb-4 flex items-start gap-3">
-          <span
-            className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-xl ${tool.iconBg} ${catCfg.iconRing} ring-1 ring-inset transition-all duration-300 group-hover:scale-110 group-hover:ring-2 group-hover:-translate-y-0.5`}
-          >
-            {tool.icon}
-          </span>
-          <div className="min-w-0 flex-1">
-            <div className="flex items-center justify-between gap-2 mb-2">
-              <h3 className="truncate text-base font-bold leading-tight text-white">
-                {tool.title}
-              </h3>
-              <span className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-bold ${lv.badge}`}>
-                {lv.label[language]}
-              </span>
-            </div>
-            {/* Progress bar + percentage */}
-            <div className="flex items-center gap-2">
-              <div className="h-2 flex-1 overflow-hidden rounded-full bg-zinc-800">
-                <div
-                  className={`animate-bar-fill h-full rounded-full ${lv.bar} ${lv.barGlow}`}
-                  style={{ width: `${tool.proficiency}%`, animationDelay: `${0.5 + barIndex * 0.15}s` }}
-                />
-              </div>
-              <span className="shrink-0 text-[10px] font-bold text-zinc-500">{tool.proficiency}%</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Description */}
-        <p className="flex-1 pb-5 text-sm leading-relaxed text-zinc-400">
-          {tool.desc[language]}
-        </p>
-      </div>
-
-      {/* Footer */}
-      <div className={`flex items-center justify-between border-t ${catCfg.footerBorder} bg-zinc-900/60 px-5 py-3`}>
-        <span className="flex items-center gap-2 text-xs text-zinc-500">
-          <span className={`h-1.5 w-1.5 rounded-full ${catCfg.dot}`} />
-          {projLabel}
-        </span>
-        <Link
-          href={tool.docs}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`flex items-center gap-1 text-xs font-semibold ${catCfg.statText} transition-colors hover:opacity-80`}
-        >
-          {docsLabel}
-          <svg className="h-3 w-3" fill="none" viewBox="0 0 12 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M2.5 9.5 9.5 2.5M9.5 2.5H5m4.5 0V7" />
-          </svg>
-        </Link>
-      </div>
-    </div>
-  )
-}
-
-/* ─── Category section ─────────────────────────────────── */
-function CategorySection({ cat, tools, language, title, catIndex = 0 }) {
-  const c = CAT[cat]
-  return (
-    <section className="animate-fade-in-up" style={{ animationDelay: `${catIndex * 0.15}s` }}>
-      {/* Section heading */}
-      <div className="mb-6 flex items-center gap-3">
-        <div className={`flex h-10 w-10 items-center justify-center rounded-xl text-xl ${c.statBg}`}>
-          {c.icon}
-        </div>
-        <h2 className={`text-2xl font-bold ${c.headingText}`}>{title}</h2>
-        <span className={`ml-auto rounded-full px-3 py-1 text-xs font-bold ${c.countBadge}`}>
-          {tools.length}
-        </span>
-      </div>
-      <div className={`mb-8 h-px bg-gradient-to-r ${c.divider} to-transparent`} />
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-        {tools.map((tool, i) => (
-          <ToolCard
-            key={tool.title}
-            tool={tool}
-            language={language}
-            barIndex={i}
-            cardIndex={catIndex * 4 + i}
-          />
-        ))}
-      </div>
-    </section>
-  )
-}
-
-/* ─── Main export ───────────────────────────────────────── */
 export function UsesList() {
   const { language } = useLanguage()
   const t = translations[language]
-  const cats = t.uses.categories
-
-  const byCategory = {}
-  CATEGORIES.forEach((cat) => {
-    byCategory[cat] = ALL_TOOLS.filter((tool) => tool.category === cat)
-  })
+  const copy = categoryCopy[language] || categoryCopy.en
 
   return (
     <Container className="mt-16 sm:mt-32">
-
-      {/* ── Animated header ──────────────────────────────── */}
-      <header className="relative max-w-2xl">
-        <div className="pointer-events-none absolute -left-8 -top-4 h-40 w-40 rounded-full bg-teal-500/10 blur-3xl" />
-        <div className="relative">
-          <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
-            <span className="uses-title-cycle">{t.uses.title}</span>
-          </h1>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-zinc-400">
-            {t.uses.intro}
-          </p>
-          <div className="mt-8 h-px w-24 bg-gradient-to-r from-teal-400 to-transparent" />
-        </div>
+      <header className="max-w-2xl">
+        <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent-secondary">
+          Stack / 04
+        </p>
+        <h1 className="mt-3 text-4xl font-bold tracking-tight text-text-primary sm:text-5xl">
+          {t.uses.title}
+        </h1>
+        <p className="mt-5 max-w-3xl text-base leading-relaxed text-[#CBD5E1] md:text-lg">
+          {t.uses.intro}
+        </p>
       </header>
 
-      {/* ── Stats overview ────────────────────────────────── */}
-      <div className="mt-14 mb-16 grid grid-cols-2 gap-4 sm:grid-cols-4">
-        {CATEGORIES.map((cat) => (
-          <StatBox key={cat} cat={cat} count={byCategory[cat].length} label={cats[cat]} />
-        ))}
+      <div className="mt-12 grid gap-6 lg:grid-cols-2">
+        {Object.entries(categories).map(([key, category], index) => {
+          const localized = copy[key]
+          return (
+            <section
+              key={key}
+              className="rounded-2xl border border-border-subtle bg-bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent-secondary/60"
+            >
+              <div className="flex items-center gap-4">
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-border-subtle bg-bg-primary font-mono text-sm font-bold text-accent-primary">
+                  {category.icon}
+                </span>
+                <div>
+                  <p className="font-mono text-xs text-accent-secondary">0{index + 1}</p>
+                  <h2 className="mt-1 text-xl font-semibold text-text-primary">
+                    {localized.title}
+                  </h2>
+                </div>
+              </div>
+              <p className="mt-4 max-w-3xl text-base leading-relaxed text-[#CBD5E1]">
+                {localized.summary}
+              </p>
+              <ul className="mt-5 flex flex-wrap gap-2">
+                {category.items.map((item) => (
+                  <li
+                    key={item}
+                    className="rounded-full border border-[#1E293B] bg-[#0F172A] px-3 py-1.5 text-sm font-medium text-[#F8FAFC] transition hover:border-[#06B6D4]/50"
+                  >
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        })}
       </div>
-
-      {/* ── Category sections ─────────────────────────────── */}
-      <div className="space-y-16">
-        {CATEGORIES.map((cat, i) => (
-          <CategorySection
-            key={cat}
-            cat={cat}
-            tools={byCategory[cat]}
-            language={language}
-            title={cats[cat]}
-            catIndex={i}
-          />
-        ))}
-      </div>
-
     </Container>
   )
 }
-

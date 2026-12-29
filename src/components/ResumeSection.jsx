@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import { useLanguage } from '@/context/LanguageContext'
-import { Button } from '@/components/Button'
+import { CVDownloader } from '@/components/CVDownloader'
 import logoIPP from '@/images/logos/ipp.svg'
 import logoTripleTen from '@/images/logos/tripleten.svg'
 
@@ -19,11 +19,11 @@ function BriefcaseIcon(props) {
     >
       <path
         d="M2.75 9.75a3 3 0 0 1 3-3h12.5a3 3 0 0 1 3 3v8.5a3 3 0 0 1-3 3H5.75a3 3 0 0 1-3-3v-8.5Z"
-        className="fill-zinc-100 stroke-zinc-400 dark:fill-zinc-100/10 dark:stroke-zinc-500"
+        className="fill-[#06B6D4]/10 stroke-[#06B6D4]"
       />
       <path
         d="M3 14.25h6.249c.484 0 .952-.002 1.316.319l.777.682a.996.996 0 0 0 1.316 0l.777-.682c.364-.32.832-.319 1.316-.319H21M8.75 6.5V4.75a2 2 0 0 1 2-2h2.5a2 2 0 0 1 2 2V6.5"
-        className="stroke-zinc-400 dark:stroke-zinc-500"
+        className="stroke-[#06B6D4]"
       />
     </svg>
   )
@@ -48,7 +48,7 @@ const t = {
     downloadCV: 'Descargar CV',
     freelance: {
       company: 'Desarrollador Freelance',
-      title: 'Full Stack Developer',
+      title: 'DevSecOps Engineer | Application Security',
       start: 'Enero 2024',
       end: 'Presente',
     },
@@ -62,7 +62,7 @@ const t = {
       company: 'Instituto Profesional Providencia (IPP)',
       title: 'Ingeniería en Informática Mención Ciberseguridad',
       start: 'Julio 2022',
-      end: 'En Curso',
+      end: 'Titulado con Distinción Máxima (2026)',
     },
   },
   en: {
@@ -70,7 +70,7 @@ const t = {
     downloadCV: 'Download CV',
     freelance: {
       company: 'Freelance Developer',
-      title: 'Full Stack Developer',
+      title: 'DevSecOps Engineer | Application Security',
       start: 'January 2024',
       end: 'Present',
     },
@@ -84,7 +84,7 @@ const t = {
       company: 'Instituto Profesional Providencia (IPP)',
       title: 'Computer Engineering - Cybersecurity Specialization',
       start: 'July 2022',
-      end: 'In Progress',
+      end: 'Graduated with Highest Distinction (2026)',
     },
   },
   fr: {
@@ -92,7 +92,7 @@ const t = {
     downloadCV: 'Télécharger CV',
     freelance: {
       company: 'Développeur Freelance',
-      title: 'Développeur Full Stack',
+      title: 'DevSecOps Engineer | Sécurité des applications',
       start: 'Janvier 2024',
       end: 'Présent',
     },
@@ -106,8 +106,15 @@ const t = {
       company: 'Instituto Profesional Providencia (IPP)',
       title: 'Ingénierie Informatique - Spécialisation Cybersécurité',
       start: 'Juillet 2022',
-      end: 'En Cours',
+      end: 'Diplômé avec Distinction maximale (2026)',
     },
+  },
+  ht: {
+    sectionTitle: 'Edikasyon ak Eksperyans',
+    downloadCV: 'Telechaje CV',
+    freelance: { company: 'Devlopè endepandan', title: 'DevSecOps Engineer', start: 'Janvye 2024', end: 'Kounye a' },
+    tripleten: { company: 'TripleTen', title: 'Pwogram Software Engineering (Fini)', start: 'Novanm 2024', end: 'Fevriye 2026' },
+    ipp: { company: 'Instituto Profesional Providencia (IPP)', title: 'Jeni Enfòmatik — Sibèsekirite', start: 'Jiyè 2022', end: 'Distinction Maksimòm (2026)' },
   },
 }
 
@@ -120,7 +127,7 @@ function CodeIcon(props) {
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
-        className="stroke-teal-500"
+        className="stroke-[#06B6D4]"
       />
     </svg>
   )
@@ -172,9 +179,9 @@ export function ResumeSection() {
       title: tr.tripleten.title,
       logo: logoTripleTen,
       startLabel: tr.tripleten.start,
-      startDateTime: '2024-03-01',
+      startDateTime: '2024-11-01',
       endLabel: tr.tripleten.end,
-      endDateTime: '2025-02-28',
+      endDateTime: '2026-02-28',
     },
     {
       company: tr.ipp.company,
@@ -183,7 +190,7 @@ export function ResumeSection() {
       startLabel: tr.ipp.start,
       startDateTime: '2022-07-01',
       endLabel: tr.ipp.end,
-      endDateTime: new Date().getFullYear().toString(),
+      endDateTime: '2026',
     },
   ]
 
@@ -192,9 +199,9 @@ export function ResumeSection() {
       <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-teal-500 via-cyan-500 to-teal-500" />
       <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-teal-500/5 via-transparent to-cyan-500/5 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
       <div className="relative">
-      <h2 className="flex items-center text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-teal-500 to-cyan-500 shadow-sm shadow-teal-500/20">
-          <BriefcaseIcon className="h-4 w-4 text-white" />
+      <h2 className="flex items-center text-base font-semibold text-[#F8FAFC]">
+        <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#06B6D4]/20 bg-[#06B6D4]/10">
+          <BriefcaseIcon className="h-4 w-4 text-[#06B6D4]" />
         </div>
         <span className="ml-3 gradient-heading font-bold">{tr.sectionTitle}</span>
       </h2>
@@ -203,10 +210,7 @@ export function ResumeSection() {
           <RoleItem key={roleIndex} role={role} index={roleIndex} />
         ))}
       </ol>
-      <Button href="/cv" variant="secondary" className="group mt-6 w-full">
-        {tr.downloadCV}
-        <ArrowDownIcon className="h-4 w-4 stroke-zinc-400 transition group-active:stroke-zinc-600 dark:group-hover:stroke-zinc-50 dark:group-active:stroke-zinc-50" />
-      </Button>
+      <CVDownloader className="mt-6 w-full" />
       </div>
     </div>
   )

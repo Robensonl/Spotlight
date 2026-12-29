@@ -9,8 +9,8 @@ export function IPPProgramSection() {
     es: {
       title: 'Instituto Profesional Providencia (IPP)',
       degree: 'Ingeniería en Informática Mención Ciberseguridad',
-      period: 'Julio 2022 - Presente',
-      status: 'En curso - Año 4',
+      period: 'Julio 2022 - 2026',
+      status: 'Titulado con Distinción Máxima (2026)',
       description: 'Programa de 4 años enfocado en desarrollo de software y especialización en ciberseguridad, incluyendo seguridad de redes, hacking ético y auditoría informática.',
       specialtiesTitle: '🔐 Especialidades',
       specialties: [
@@ -23,8 +23,8 @@ export function IPPProgramSection() {
     en: {
       title: 'Professional Institute Providencia (IPP)',
       degree: 'Computer Engineering - Cybersecurity Specialization',
-      period: 'July 2022 - Present',
-      status: 'In Progress - Year 4',
+      period: 'July 2022 - 2026',
+      status: 'Graduated with Highest Distinction (2026)',
       description: '4-year program focused on software development and cybersecurity specialization, including network security, ethical hacking, and IT auditing.',
       specialtiesTitle: '🔐 IPP Specialties',
       specialties: [
@@ -37,8 +37,8 @@ export function IPPProgramSection() {
     fr: {
       title: 'Institut Professionnel Providencia (IPP)',
       degree: 'Ingénierie Informatique - Spécialisation Cybersécurité',
-      period: 'Juillet 2022 - Présent',
-      status: 'En cours - Année 4',
+      period: 'Juillet 2022 - 2026',
+      status: 'Diplômé avec Distinction maximale (2026)',
       description: 'Programme de 4 ans axé sur le développement logiciel et la spécialisation en cybersécurité, incluant la sécurité des réseaux, le hacking éthique et l\'audit informatique.',
       specialtiesTitle: '🔐 Spécialités',
       specialties: [
@@ -46,6 +46,20 @@ export function IPPProgramSection() {
         { category: 'Programmation', keywords: 'POO · Applications Web · Programmation Mobile · Conception Graphique' },
         { category: 'Infrastructure', keywords: 'Architecture des Ordinateurs · Administration des Systèmes · Réseaux et Communications · Base de Données' },
         { category: 'Gestion', keywords: 'Assurance Qualité · Statistiques · Formulation de Projets · Gestion des Centres de Données' },
+      ],
+    },
+    ht: {
+      title: 'Instituto Profesional Providencia (IPP)',
+      degree: 'Jeni Enfòmatik — Espesyalizasyon Sibèsekirite',
+      period: 'Jiyè 2022 - 2026',
+      status: 'Diplome ak Distinction Maksimòm (2026)',
+      description: 'Pwogram kat ane nan devlopman lojisyèl ak sibèsekirite, tankou sekirite rezo, pirataj etik ak odit enfòmatik.',
+      specialtiesTitle: '🔐 Espesyalite yo',
+      specialties: [
+        { category: 'Sibèsekirite', keywords: 'Sekirite Rezo · Pirataj Etik · Odit Enfòmatik · Sekirite Prevansyon · Kontinite Operasyon' },
+        { category: 'Pwogramasyon', keywords: 'POO · Aplikasyon Web · Pwogramasyon Mobil · Konsepsyon Grafik' },
+        { category: 'Enfrastrikti', keywords: 'Achitekti Òdinatè · Administrasyon Sistèm · Rezo ak Kominikasyon · Baz Done' },
+        { category: 'Jesyon', keywords: 'Asirans Kalite · Estatistik · Fòmasyon Pwojè · Jesyon Sant Done' },
       ],
     },
   }
@@ -62,10 +76,10 @@ export function IPPProgramSection() {
           <h3 className="text-2xl font-bold text-zinc-900 dark:text-white">
             {t.title}
           </h3>
-          <p className="text-lg font-semibold gradient-text">
+          <p className="text-lg font-semibold text-[#06B6D4]">
             {t.degree}
           </p>
-          <p className="text-sm text-zinc-500 dark:text-zinc-400">
+          <p className="text-base text-[#94A3B8]">
             {t.period}
           </p>
         </div>
@@ -74,21 +88,21 @@ export function IPPProgramSection() {
         </span>
       </div>
       
-      <p className="mt-5 leading-relaxed text-zinc-600 dark:text-zinc-300">
+      <p className="mt-5 max-w-3xl text-base leading-relaxed text-[#CBD5E1]">
         {t.description}
       </p>
 
       <div className="mt-6 rounded-xl border border-zinc-100 bg-zinc-50/50 p-5 dark:border-zinc-700/40 dark:bg-zinc-800/40">
-        <h4 className="text-sm font-semibold text-zinc-700 dark:text-zinc-300">
+        <h4 className="text-base font-semibold text-[#F8FAFC]">
           {t.specialtiesTitle}
         </h4>
         <div className="mt-3 space-y-2.5">
           {t.specialties.map((specialty, idx) => (
-            <div key={idx} className="flex gap-2 text-sm">
-              <span className="font-semibold text-teal-600 dark:text-teal-400 min-w-fit">
+            <div key={idx} className="flex flex-col gap-1 text-base sm:flex-row sm:gap-2">
+              <span className="min-w-fit font-semibold text-teal-600 dark:text-teal-400">
                 {specialty.category}:
               </span>
-              <span className="text-zinc-600 dark:text-zinc-400">
+              <span className="min-w-0 max-w-3xl text-[#CBD5E1]">
                 {specialty.keywords}
               </span>
             </div>
